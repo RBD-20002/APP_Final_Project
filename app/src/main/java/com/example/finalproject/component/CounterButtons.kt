@@ -1,18 +1,20 @@
 package com.example.finalproject.component
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -20,39 +22,44 @@ import androidx.compose.ui.unit.sp
 fun CounterButtons(
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
-    onDecreaseText: String = "-",
-    onIncreaseText: String = "+",
     modifier: Modifier = Modifier
-){
+) {
     Row(
-        modifier = modifier
-            .width(85.dp)
-            .height(42.dp),
-        horizontalArrangement = Arrangement.spacedBy(5.dp)
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        OutlinedButton(
-            onClick = onIncrease,
-            modifier = Modifier.width(40.dp),
-            shape = RoundedCornerShape(30.dp),
-            colors = ButtonDefaults.buttonColors(Color.White),
-            contentPadding = PaddingValues(0.dp)
+        Box(
+            modifier = Modifier
+                .size(38.dp)
+                .clip(CircleShape)
+                .background(Color(0x5964748B))
+                .border(1.5.dp, Color.White.copy(alpha = 0.75f), CircleShape)
+                .clickable(onClick = onDecrease),
+            contentAlignment = Alignment.Center
         ) {
             Text(
-                text = onIncreaseText,
-                color = Color.Black,
-                fontSize = 30.sp
+                text = "-",
+                color = Color.White,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Medium
             )
         }
-        Button(
-            onClick = onDecrease,
-            modifier = Modifier.width(40.dp),
-            colors = ButtonDefaults.buttonColors(Color.White),
-            contentPadding = PaddingValues(0.dp)
+
+        Box(
+            modifier = Modifier
+                .size(38.dp)
+                .clip(CircleShape)
+                .background(Color(0x4D14B8A6))
+                .border(1.5.dp, Color(0xFF2EE6D6), CircleShape)
+                .clickable(onClick = onIncrease),
+            contentAlignment = Alignment.Center
         ) {
             Text(
-                text = onDecreaseText,
-                color = Color.Black,
-                fontSize = 34.sp
+                text = "+",
+                color = Color(0xFFCCFBF1),
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Medium
             )
         }
     }

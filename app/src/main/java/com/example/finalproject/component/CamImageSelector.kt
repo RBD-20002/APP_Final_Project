@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -44,6 +45,20 @@ fun CamImageSelector(
     val authority = "${context.packageName}.fileprovider"
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
 
+    val boxShape = RoundedCornerShape(22.dp)
+    val imageBg = Brush.verticalGradient(
+        colors = listOf(
+            Color(0xCC242E3F),
+            Color(0xE6121824)
+        )
+    )
+    val glassBorder = Brush.verticalGradient(
+        colors = listOf(
+            Color.White.copy(alpha = 0.45f),
+            Color.White.copy(alpha = 0.20f)
+        )
+    )
+
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
@@ -59,15 +74,15 @@ fun CamImageSelector(
     }
 
     Box(
-        modifier = modifier.size(180.dp),
+        modifier = modifier.size(if (isReadOnly) 156.dp else 180.dp),
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier
                 .size(150.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(Color.DarkGray)
-                .border(2.dp, Color.Black, RoundedCornerShape(18.dp))
+                .clip(boxShape)
+                .background(imageBg)
+                .border(1.5.dp, glassBorder, boxShape)
                 .clickable(enabled = !isReadOnly) { galleryLauncher.launch("image/*") },
             contentAlignment = Alignment.Center
         ) {
@@ -82,21 +97,26 @@ fun CamImageSelector(
                 Icon(
                     imageVector = defaultCategoryIcon,
                     contentDescription = "ICONO POR CATEGORIA",
-                    tint = Color.Black,
-                    modifier = Modifier.size(60.dp)
+                    tint = Color.White,
+                    modifier = Modifier.size(56.dp)
                 )
             }
         }
 
         if (!isReadOnly) {
+            val badgeShape = RoundedCornerShape(10.dp)
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .offset(y = (-6).dp)
-                    .size(36.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color.White)
-                    .border(2.dp, Color.Black, RoundedCornerShape(8.dp))
+                    .size(38.dp)
+                    .clip(badgeShape)
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(Color(0xFF3BF0E4), Color(0xFF0D9488))
+                        )
+                    )
+                    .border(1.5.dp, Color.White.copy(alpha = 0.7f), badgeShape)
                     .clickable {
                         val uri = context.createTempPictureUri(authority)
                         tempCameraUri = uri
@@ -107,7 +127,7 @@ fun CamImageSelector(
                 Icon(
                     imageVector = Icons.Default.CameraAlt,
                     contentDescription = "CAMARA",
-                    tint = Color.Black,
+                    tint = Color(0xFF0B1922),
                     modifier = Modifier.size(20.dp)
                 )
             }
