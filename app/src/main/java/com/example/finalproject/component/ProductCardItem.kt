@@ -1,13 +1,21 @@
 package com.example.finalproject.component
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Image
-import androidx.compose.material3.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun ProductCardItem(
@@ -34,25 +43,28 @@ fun ProductCardItem(
     onDecrease: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
-        border = BorderStroke(2.dp, Color.Black),
-        colors = CardDefaults.cardColors(containerColor = Color.LightGray)
+    val cardShape = RoundedCornerShape(20.dp)
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(cardShape)
+            .background(GlassStyles.Background)
+            .border(width = 1.dp, brush = GlassStyles.Border, shape = cardShape)
+            .clickable(onClick = onClick)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Box(
                 modifier = Modifier
                     .size(72.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color.Black),
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFF151C28)),
                 contentAlignment = Alignment.Center
             ) {
                 if (!imageUrl.isNullOrBlank()) {
@@ -66,11 +78,12 @@ fun ProductCardItem(
                     Icon(
                         imageVector = Icons.Default.Image,
                         contentDescription = "IMAGEN",
-                        tint = Color.White,
-                        modifier = Modifier.size(32.dp)
+                        tint = Color(0xFF64748B),
+                        modifier = Modifier.size(30.dp)
                     )
                 }
             }
+
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -83,35 +96,41 @@ fun ProductCardItem(
                     Text(
                         text = title.uppercase(),
                         fontWeight = FontWeight.Bold,
-                        fontSize = 24.sp,
-                        color = Color.Black,
+                        fontSize = 20.sp,
+                        color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     Text(
                         text = "x$quantity",
-                        fontWeight = FontWeight.Bold,
-                        color = Color.Black,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 15.sp,
+                        color = Color(0xFFCBD5E1),
                         modifier = Modifier.padding(start = 8.dp)
                     )
                 }
+
                 Text(
                     text = "TIENDA: ${location.uppercase()}",
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = "PRECIO: $price €",
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 14.sp,
+                    color = Color(0xFFCBD5E1),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
 
-                val validStatus = status?.takeIf { it.isNotBlank() && it != "NONE" && it != "NINGUNO" }
+                Text(
+                    text = "PRECIO: $price €",
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 14.sp,
+                    color = Color(0xFFCBD5E1),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                val validStatus =
+                    status?.takeIf { it.isNotBlank() && it != "NONE" && it != "NINGUNO" }
                 val firstAttr = attributes.entries.firstOrNull()
                 val bottomText = when {
                     validStatus != null -> "ESTADO: ${validStatus.uppercase()}"
@@ -119,33 +138,22 @@ fun ProductCardItem(
                     else -> null
                 }
 
-                if (bottomText != null) {
-                    Text(
-                        text = bottomText,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.Black,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Bottom
+                    verticalAlignment = Alignment.Top
                 ) {
                     Box(
                         modifier = Modifier
                             .weight(1f)
                             .padding(end = 8.dp)
-                    ){
-                        if(bottomText != null){
+                    ) {
+                        if (bottomText != null) {
                             Text(
                                 text = bottomText,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.Black,
+                                fontWeight = FontWeight.Normal,
+                                fontSize = 14.sp,
+                                color = Color(0xFFCBD5E1),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -153,7 +161,8 @@ fun ProductCardItem(
                     }
                     CounterButtons(
                         onDecrease = onDecrease,
-                        onIncrease = onIncrease
+                        onIncrease = onIncrease,
+                        modifier = Modifier.padding(top = 4.dp)
                     )
                 }
             }

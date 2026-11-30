@@ -1,13 +1,12 @@
 package com.example.finalproject.component
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,43 +22,49 @@ fun FileActionButtons(
     onExportClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val buttonShape = RoundedCornerShape(12.dp)
+
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         OutlinedButton(
             onClick = onImportClick,
             modifier = Modifier
                 .weight(1f)
-                .height(48.dp),
-            shape = RoundedCornerShape(8.dp)
+                .height(46.dp),
+            shape = buttonShape,
+            border = BorderStroke(1.2.dp, Color(0x805EEAD4)),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color(0x66152230),
+                contentColor = Color(0xFF99F6E4)
+            )
         ) {
             Text(
                 text = "IMPORTAR",
-                style = MaterialTheme.typography.labelLarge.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp
-                )
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                letterSpacing = 0.5.sp
             )
         }
 
-        Button(
+        OutlinedButton(
             onClick = onExportClick,
             modifier = Modifier
                 .weight(1f)
-                .height(48.dp),
-            shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color.Black
+                .height(46.dp),
+            shape = buttonShape,
+            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color(0x80334155),
+                contentColor = Color.White
             )
         ) {
             Text(
                 text = "EXPORTAR",
-                style = MaterialTheme.typography.labelLarge.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                    color = Color.White
-                )
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                letterSpacing = 0.5.sp
             )
         }
     }

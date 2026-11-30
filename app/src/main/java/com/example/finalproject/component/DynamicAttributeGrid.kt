@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -26,12 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
 import com.example.finalproject.model.DynamicAttributeItem
+import com.example.finalproject.ui.theme.GlassStyles
 import java.util.Calendar
 
 @Composable
 fun DynamicAttributeGrid(
     item: DynamicAttributeItem,
-    onKeyChange: (String) -> Unit,
     onValueChange: (String) -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
@@ -43,15 +45,18 @@ fun DynamicAttributeGrid(
     ) {
         Text(
             text = item.key.uppercase(),
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = 18.sp,
-            color = Color.White
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp,
+            letterSpacing = 0.8.sp,
+            color = Color(0xFFCBD5E1)
         )
+
+        Spacer(modifier = Modifier.height(6.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Box(modifier = Modifier.weight(1f)) {
                 when (item.type) {
@@ -60,19 +65,15 @@ fun DynamicAttributeGrid(
                             value = item.value,
                             onValueChange = onValueChange,
                             placeholder = {
-                                stringResource(id = R.string.attr_dialog_new_desc)
+                                Text(
+                                    text = stringResource(id = R.string.form_attr_value_placeholder),
+                                    fontSize = 15.sp
+                                )
                             },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(14.dp),
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedContainerColor = Color.DarkGray,
-                                unfocusedContainerColor = Color.DarkGray,
-                                focusedTextColor = Color.White,
-                                unfocusedTextColor = Color.White,
-                                focusedPlaceholderColor = Color.LightGray,
-                                unfocusedPlaceholderColor = Color.LightGray
-                            )
+                            colors = GlassStyles.inputColors()
                         )
                     }
 
@@ -96,9 +97,12 @@ fun DynamicAttributeGrid(
                             onValueChange = {},
                             readOnly = true,
                             placeholder = {
-                                stringResource(id = R.string.form_attr_date_placeholder)
+                                Text(
+                                    text = stringResource(id = R.string.form_attr_date_placeholder),
+                                    fontSize = 15.sp
+                                )
                             },
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(14.dp),
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth(),
                             trailingIcon = {
@@ -106,18 +110,11 @@ fun DynamicAttributeGrid(
                                     Icon(
                                         imageVector = Icons.Default.DateRange,
                                         contentDescription = "FECHA",
-                                        tint = Color.White
+                                        tint = Color(0xFF2EE6D6)
                                     )
                                 }
                             },
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedContainerColor = Color.DarkGray,
-                                unfocusedContainerColor = Color.DarkGray,
-                                focusedTextColor = Color.White,
-                                unfocusedTextColor = Color.White,
-                                focusedPlaceholderColor = Color.LightGray,
-                                unfocusedPlaceholderColor = Color.LightGray
-                            )
+                            colors = GlassStyles.inputColors()
                         )
                     }
 
@@ -127,7 +124,6 @@ fun DynamicAttributeGrid(
                             onStatusSelected = { newStatus ->
                                 onValueChange(newStatus)
                             },
-                            label = "",
                             options = listOf(
                                 stringResource(id = R.string.status_none),
                                 stringResource(id = R.string.status_saved),
