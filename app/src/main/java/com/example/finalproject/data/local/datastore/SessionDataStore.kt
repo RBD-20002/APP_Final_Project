@@ -8,7 +8,9 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.finalproject.model.UserSession
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import java.io.IOException
@@ -17,7 +19,9 @@ val Context.sessionDataStore: DataStore<Preferences> by preferencesDataStore(nam
 
 class SessionDataStore(private val dataStore: DataStore<Preferences>) {
 
-    val userSession: Flow<UserSession?> = dataStore.data
+    private val memorySession = MutableStateFlow<UserSession?>(null)
+
+    private val diskSession: Flow<UserSession?> = dataStore.data
         .catch { exception ->
             if (exception is IOException) {
                 emit(emptyPreferences())
@@ -38,12 +42,23 @@ class SessionDataStore(private val dataStore: DataStore<Preferences>) {
             }
         }
 
-    suspend fun saveSession(user: UserSession) {
-        dataStore.edit { preferences ->
-            preferences[SessionPreferences.KEY_ID_USER] = user.idUser
-            preferences[SessionPreferences.KEY_USER_NAME] = user.userName
-            preferences[SessionPreferences.KEY_USER_EMAIL] = user.userEmail
-            preferences[SessionPreferences.KEY_TOKEN] = user.token
+    val userSession: Flow<UserSession?> = combine(diskSession, memorySession) { disk, memory ->
+        memory ?: disk
+    }
+
+    suspend fun saveSession(user: UserSession, remember: Boolean = true) {
+        memorySession.value = user
+        if (remember) {
+            dataStore.edit { preferences ->
+                preferences[SessionPreferences.KEY_ID_USER] = user.idUser
+                preferences[SessionPreferences.KEY_USER_NAME] = user.userName
+                preferences[SessionPreferences.KEY_USER_EMAIL] = user.userEmail
+                preferences[SessionPreferences.KEY_TOKEN] = user.token
+            }
+        } else {
+            dataStore.edit { preferences ->
+                preferences.clear()
+            }
         }
     }
 
@@ -56,6 +71,7 @@ class SessionDataStore(private val dataStore: DataStore<Preferences>) {
     }
 
     suspend fun clearSession() {
+        memorySession.value = null
         dataStore.edit { preferences ->
             preferences.clear()
         }
