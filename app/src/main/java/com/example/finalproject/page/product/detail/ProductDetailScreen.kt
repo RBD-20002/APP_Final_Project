@@ -1,7 +1,9 @@
 package com.example.finalproject.page.product.detail
 
 import android.net.Uri
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,16 +21,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Image
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -42,6 +43,7 @@ import com.example.finalproject.component.DeleteConfirmDialog
 import com.example.finalproject.component.ProductFieldSection
 import com.example.finalproject.component.Search
 import com.example.finalproject.model.Product
+import com.example.finalproject.ui.theme.GlassStyles
 import kotlinx.serialization.json.JsonPrimitive
 
 @Composable
@@ -53,6 +55,7 @@ fun ProductDetailScreen(
     modifier: Modifier = Modifier
 ) {
     val searchState = rememberTextFieldState()
+    val cardShape = RoundedCornerShape(24.dp)
 
     LaunchedEffect(uiState.isDeleted) {
         if (uiState.isDeleted) {
@@ -60,31 +63,29 @@ fun ProductDetailScreen(
         }
     }
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Search(
                 textFieldState = searchState,
-                onSearch = { /*  Búsqueda o filtrado */ },
+                onSearch = { /* Búsqueda o filtrado */ },
                 searchResults = emptyList(),
                 isExpanded = false,
                 placeholderText = stringResource(id = R.string.detail_search_placeholder),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
             )
 
             if (uiState.errorMessage != null) {
                 Text(
                     text = uiState.errorMessage,
-                    color = Color.Red,
+                    color = Color(0xFFFF6B6B),
                     fontSize = 14.sp,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
                 )
@@ -94,7 +95,7 @@ fun ProductDetailScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 8.dp),
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
@@ -107,22 +108,24 @@ fun ProductDetailScreen(
 
                     Text(
                         text = product.proName.uppercase(),
-                        fontWeight = FontWeight.Black,
-                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 22.sp,
+                        letterSpacing = 1.sp,
                         color = Color.White
                     )
 
-                    Card(
-                        shape = RoundedCornerShape(18.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.Gray),
-                        border = BorderStroke(2.dp, Color.Black),
-                        modifier = Modifier.fillMaxWidth()
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(cardShape)
+                            .background(GlassStyles.Background)
+                            .border(width = 1.dp, brush = GlassStyles.Border, shape = cardShape)
                     ) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                                .padding(18.dp),
+                            verticalArrangement = Arrangement.spacedBy(14.dp)
                         ) {
                             ProductFieldSection(
                                 name = product.proName,
@@ -146,31 +149,39 @@ fun ProductDetailScreen(
                                 )
                             }
 
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(6.dp))
 
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Card(
-                                    shape = RoundedCornerShape(12.dp),
-                                    border = BorderStroke(2.dp, Color.Black),
-                                    modifier = Modifier.size(54.dp)
-                                ) {
-                                    IconButton(
-                                        onClick = { onNavigateToEdit(product) },
-                                        modifier = Modifier.fillMaxSize()
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Edit,
-                                            contentDescription = "EDITAR PRODUCTO",
-                                            tint = Color.White
+                                val editShape = RoundedCornerShape(16.dp)
+                                val cyanGlow = Color(0xFF2EE6D6)
+
+                                Box(
+                                    modifier = Modifier
+                                        .size(56.dp)
+                                        .shadow(
+                                            elevation = 12.dp,
+                                            shape = editShape,
+                                            ambientColor = cyanGlow,
+                                            spotColor = cyanGlow
                                         )
-                                    }
+                                        .clip(editShape)
+                                        .background(Color(0xE6151C28))
+                                        .border(1.8.dp, cyanGlow, editShape)
+                                        .clickable { onNavigateToEdit(product) },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Edit,
+                                        contentDescription = "EDITAR PRODUCTO",
+                                        tint = Color.White
+                                    )
                                 }
 
-                                Spacer(modifier = Modifier.size(12.dp))
+                                Spacer(modifier = Modifier.size(16.dp))
 
                                 ButtomDelete(
                                     onClick = { onEvent(ProductDetailUiEvent.OnShowDeleteDialog) }
@@ -183,6 +194,7 @@ fun ProductDetailScreen(
                 if (!uiState.isLoading && uiState.errorMessage == null) {
                     Text(
                         text = stringResource(id = R.string.detail_error_not_in_list),
+                        color = Color(0xFFCBD5E1),
                         modifier = Modifier.padding(top = 40.dp)
                     )
                 }
@@ -192,7 +204,7 @@ fun ProductDetailScreen(
         if (uiState.isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
-                color = Color.Black
+                color = Color(0xFF2EE6D6)
             )
         }
 
