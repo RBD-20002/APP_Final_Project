@@ -15,14 +15,14 @@ class AuthRepositoryImpl (
 ): AuthRepository {
     override val currentSession: Flow<UserSession?> = sessionDataStore.userSession
 
-    override suspend fun login(email: String, password: String): Result<UserSession> {
+    override suspend fun login(email: String, password: String, remember: Boolean): Result<UserSession> {
         return try {
             val response = authApiService.login(UserLoginDTO(email, password))
 
             if (response.isSuccessful && response.body() != null) {
                 val dto = response.body()!!
                 val userSession = UserSession(idUser = dto.idUser, userName = dto.userName, userEmail = dto.userEmail, token = dto.token)
-                sessionDataStore.saveSession(userSession)
+                sessionDataStore.saveSession(userSession, remember = remember)
                 Result.success(userSession)
 
             } else {
