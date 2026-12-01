@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
@@ -41,7 +40,6 @@ import com.example.finalproject.component.CamImageSelector
 import com.example.finalproject.component.CustomInputField
 import com.example.finalproject.component.DeleteConfirmDialog
 import com.example.finalproject.component.ProductFieldSection
-import com.example.finalproject.component.Search
 import com.example.finalproject.model.Product
 import com.example.finalproject.ui.theme.GlassStyles
 import kotlinx.serialization.json.JsonPrimitive
@@ -54,7 +52,6 @@ fun ProductDetailScreen(
     onNavigateToEdit: (Product) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val searchState = rememberTextFieldState()
     val cardShape = RoundedCornerShape(24.dp)
 
     LaunchedEffect(uiState.isDeleted) {
@@ -68,20 +65,9 @@ fun ProductDetailScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(bottom = 16.dp),
+                .padding(top = 12.dp, bottom = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Search(
-                textFieldState = searchState,
-                onSearch = { /* Búsqueda o filtrado */ },
-                searchResults = emptyList(),
-                isExpanded = false,
-                placeholderText = stringResource(id = R.string.detail_search_placeholder),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-            )
-
             if (uiState.errorMessage != null) {
                 Text(
                     text = uiState.errorMessage,
@@ -139,15 +125,30 @@ fun ProductDetailScreen(
                                 readOnly = true
                             )
 
-                            product.dynamicAttributes.forEach { (key, value) ->
+                            val validStatus = product.proStatus?.takeIf {
+                                it.isNotBlank() && !it.equals("NINGUNO", ignoreCase = true)
+                            }
+                            if (validStatus != null) {
                                 CustomInputField(
-                                    value = (value as? JsonPrimitive)?.content ?: value.toString(),
+                                    value = validStatus.uppercase(),
                                     onValueChange = {},
                                     placeholder = "",
-                                    label = key,
+                                    label = stringResource(id = R.string.attr_type_status),
                                     readOnly = true
                                 )
                             }
+
+                            product.dynamicAttributes
+                                .filterKeys { !it.equals("ESTADO", ignoreCase = true) }
+                                .forEach { (key, value) ->
+                                    CustomInputField(
+                                        value = (value as? JsonPrimitive)?.content ?: value.toString(),
+                                        onValueChange = {},
+                                        placeholder = "",
+                                        label = key,
+                                        readOnly = true
+                                    )
+                                }
 
                             Spacer(modifier = Modifier.height(6.dp))
 
@@ -213,7 +214,10 @@ fun ProductDetailScreen(
                 onConfirm = { onEvent(ProductDetailUiEvent.OnConfirmDelete) },
                 onDismiss = { onEvent(ProductDetailUiEvent.OnDismissDeleteDialog) },
                 title = stringResource(id = R.string.dialog_delete_title),
-                description = "¿Seguro que deseas eliminar ${uiState.product?.proName ?: "este producto"}?"
+                description = stringResource(
+                    id = R.string.detail_delete_confirm_desc,
+                    uiState.product?.proName ?: ""
+                )
             )
         }
     }
