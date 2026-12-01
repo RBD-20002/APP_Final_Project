@@ -7,13 +7,6 @@ class NavAction(private val navController: NavHostController) {
 
     fun up(): Boolean = navController.navigateUp()
 
-    fun toLogin() {
-        navController.navigate(NavRoute.Login) {
-            popUpTo(0) { inclusive = true }
-            launchSingleTop = true
-        }
-    }
-
     fun toRegister() {
         navController.navigate(NavRoute.Register) {
             launchSingleTop = true

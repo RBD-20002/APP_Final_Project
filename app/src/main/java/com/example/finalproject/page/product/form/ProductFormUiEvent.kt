@@ -12,7 +12,6 @@ sealed interface ProductFormUiEvent {
     data class OnUpdateAttributeValue(val index: Int, val value: String) : ProductFormUiEvent
     data class OnRemoveAttribute(val index: Int) : ProductFormUiEvent
     data object OnSaveClick : ProductFormUiEvent
-    data object OnClearError : ProductFormUiEvent
     data object OnOpenAttributeDialog : ProductFormUiEvent
     data object OnDismissAttributeDialog : ProductFormUiEvent
     data class OnOpenTitleDialog(val type: AttributeType) : ProductFormUiEvent

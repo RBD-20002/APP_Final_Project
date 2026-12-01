@@ -5,5 +5,4 @@ sealed interface LoginUiEvent {
     data class OnPasswordChanged(val password: String) : LoginUiEvent
     data class OnRememberLoginChanged(val checked: Boolean) : LoginUiEvent
     data object OnLoginClick : LoginUiEvent
-    data object OnClearError : LoginUiEvent
 }

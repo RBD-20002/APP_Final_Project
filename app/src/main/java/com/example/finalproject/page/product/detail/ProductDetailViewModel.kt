@@ -26,9 +26,6 @@ class ProductDetailViewModel @Inject constructor(
             is ProductDetailUiEvent.LoadProduct -> {
                 loadProduct(event.idProduct, event.idUser)
             }
-            is ProductDetailUiEvent.SetProduct -> {
-                _uiState.update { it.copy(product = event.product, isLoading = false) }
-            }
             ProductDetailUiEvent.OnShowDeleteDialog -> {
                 _uiState.update { it.copy(showDeleteDialog = true) }
             }
@@ -37,9 +34,6 @@ class ProductDetailViewModel @Inject constructor(
             }
             ProductDetailUiEvent.OnConfirmDelete -> {
                 deleteProduct()
-            }
-            ProductDetailUiEvent.OnClearError -> {
-                _uiState.update { it.copy(errorMessage = null) }
             }
         }
     }

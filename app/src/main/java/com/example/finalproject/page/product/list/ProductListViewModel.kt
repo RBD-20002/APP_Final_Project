@@ -40,14 +40,6 @@ class ProductListViewModel @Inject constructor(
             is ProductListUiEvent.OnSearchSubmitted -> {
                 executeSearch(event.query)
             }
-            ProductListUiEvent.OnClearSearch -> {
-                _uiState.update {
-                    it.copy( searchQuery = "", filteredProducts = it.products, searchSuggestions = emptyList() )
-                }
-            }
-            ProductListUiEvent.OnClearError -> {
-                _uiState.update { it.copy(errorMessage = null) }
-            }
             is ProductListUiEvent.OnIncreaseQuantity -> {
                 updateProductQuantity(event.product, event.product.proAmount + 1)
             }

@@ -163,9 +163,6 @@ class ProductFormViewModel @Inject constructor(
                     _uiState.update { it.copy(dynamicAttributes = current) }
                 }
             }
-            ProductFormUiEvent.OnClearError -> {
-                _uiState.update { it.copy(errorMessage = null) }
-            }
             ProductFormUiEvent.OnSaveClick -> {
                 saveProduct()
             }

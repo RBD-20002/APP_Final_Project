@@ -29,9 +29,6 @@ class LoginViewModel @Inject constructor(
             is LoginUiEvent.OnRememberLoginChanged -> {
                 _uiState.update { it.copy(rememberLogin = event.checked) }
             }
-            is LoginUiEvent.OnClearError -> {
-                _uiState.update { it.copy(errorMessage = null) }
-            }
             LoginUiEvent.OnLoginClick -> {
                 performLogin()
             }
@@ -56,9 +53,7 @@ class LoginViewModel @Inject constructor(
             result.onSuccess { session ->
                 _uiState.update {
                     it.copy(
-                        isLoading = false,
-                        isSuccess = true,
-                        userSession = session
+                        isLoading = false
                     )
                 }
             }

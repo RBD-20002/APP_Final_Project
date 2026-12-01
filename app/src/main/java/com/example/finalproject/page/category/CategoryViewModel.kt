@@ -41,15 +41,6 @@ class CategoryViewModel @Inject constructor(
             is CategoryUiEvent.OnSearchSubmit -> {
                 filterCategories(event.query)
             }
-            is CategoryUiEvent.OnSelectBottomNavTab -> {
-                _uiState.update { it.copy(selectedBottomBarIndex = event.index) }
-            }
-            CategoryUiEvent.OnClearError -> {
-                _uiState.update { it.copy(errorMessage = null) }
-            }
-            CategoryUiEvent.OnRefresh -> {
-                loadCategories()
-            }
         }
     }
 

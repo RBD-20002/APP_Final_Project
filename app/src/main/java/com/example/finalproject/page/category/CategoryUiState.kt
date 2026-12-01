@@ -7,7 +7,6 @@ data class CategoryUiState (
     val filteredCategories: List<Category> = emptyList(),
     val searchQuery: String = "",
     val searchSuggestions: List<String> = emptyList(),
-    val selectedBottomBarIndex: Int = 0,
     val isCreateDialogOpen: Boolean = false,
     val isLoading: Boolean = false,
     val errorMessage: String? = null

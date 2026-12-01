@@ -6,5 +6,4 @@ sealed interface RegisterUiEvent {
     data class OnPasswordChanged(val password: String) : RegisterUiEvent
     data class OnConfirmPasswordChanged(val confirmPassword: String) : RegisterUiEvent
     data object OnRegisterClick: RegisterUiEvent
-    data object OnClearError: RegisterUiEvent
 }

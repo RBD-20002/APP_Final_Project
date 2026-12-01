@@ -33,9 +33,6 @@ class RegisterViewModel @Inject constructor(
             is RegisterUiEvent.OnConfirmPasswordChanged -> {
                 _uiState.update { it.copy(confirmPassword = event.confirmPassword, errorMessage = null) }
             }
-            is RegisterUiEvent.OnClearError -> {
-                _uiState.update { it.copy(errorMessage = null) }
-            }
             RegisterUiEvent.OnRegisterClick -> {
                 performRegister()
             }
@@ -65,7 +62,7 @@ class RegisterViewModel @Inject constructor(
             val result = authRepository.register(name, email, password)
 
             result.onSuccess {
-                _uiState.update { it.copy(isLoading = false, isSuccess = true) }
+                _uiState.update { it.copy(isLoading = false) }
             }
 
             result.onFailure { e ->
