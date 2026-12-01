@@ -86,7 +86,9 @@ class ProductListViewModel @Inject constructor(
                         proStatus = dto.proStatus,
                         imageUrl = dto.imageUrl,
                         idUser = dto.idUser,
-                        dynamicAttributes = dto.dynamicAttributes,
+                        dynamicAttributes = dto.dynamicAttributes.mapValues { (_, value) ->
+                            (value as? JsonPrimitive)?.content ?: value.toString()
+                        },
                         idCategory = dto.idCategory
                     )
                 }
@@ -156,12 +158,12 @@ class ProductListViewModel @Inject constructor(
                 proAmount = newAmount,
                 proPrice = product.proPrice,
                 proMarketName = product.proMarketName,
-                proStatus = product.proStatus ?: "NONE",
+                proStatus = product.proStatus?.ifBlank { "NINGUNO" } ?: "NINGUNO",
                 imageUrl = product.imageUrl ?: "",
                 idCategory = product.idCategory,
                 idUser = product.idUser,
                 dynamicAttributes = product.dynamicAttributes.mapValues { (_, value) ->
-                    value as? JsonElement ?: JsonPrimitive(value.toString())
+                    JsonPrimitive(value)
                 }
             )
             val result = productRepository.updateProduct(updateDTO)

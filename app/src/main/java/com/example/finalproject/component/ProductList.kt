@@ -38,7 +38,7 @@ fun ProductList(
                 price = product.proPrice,
                 status = product.proStatus,
                 imageUrl = product.imageUrl,
-                attributes = product.dynamicAttributes.mapValues { (it.value as? JsonPrimitive)?.content ?: it.value.toString() },
+                attributes = product.dynamicAttributes,
                 onClick = { onProductClick(product) },
                 onIncrease = { onIncreaseQuantity(product) },
                 onDecrease = { onDecreaseQuantity(product) }

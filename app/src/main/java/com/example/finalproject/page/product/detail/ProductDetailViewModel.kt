@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import com.example.finalproject.data.repository.product.ProductRepository
 import com.example.finalproject.model.Product
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.serialization.json.JsonPrimitive
 import javax.inject.Inject
 
 @HiltViewModel
@@ -62,7 +63,9 @@ class ProductDetailViewModel @Inject constructor(
                         imageUrl = targetProductDTO.imageUrl,
                         idCategory = targetProductDTO.idCategory,
                         idUser = targetProductDTO.idUser,
-                        dynamicAttributes = targetProductDTO.dynamicAttributes
+                        dynamicAttributes = targetProductDTO.dynamicAttributes.mapValues { (_, value) ->
+                            (value as? JsonPrimitive)?.content ?: value.toString()
+                        }
                     )
 
                     _uiState.update { it.copy(isLoading = false, product = mappedProduct) }

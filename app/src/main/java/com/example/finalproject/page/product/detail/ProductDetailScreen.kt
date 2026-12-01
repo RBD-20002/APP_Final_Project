@@ -42,7 +42,6 @@ import com.example.finalproject.component.DeleteConfirmDialog
 import com.example.finalproject.component.ProductFieldSection
 import com.example.finalproject.model.Product
 import com.example.finalproject.ui.theme.GlassStyles
-import kotlinx.serialization.json.JsonPrimitive
 
 @Composable
 fun ProductDetailScreen(
@@ -142,7 +141,7 @@ fun ProductDetailScreen(
                                 .filterKeys { !it.equals("ESTADO", ignoreCase = true) }
                                 .forEach { (key, value) ->
                                     CustomInputField(
-                                        value = (value as? JsonPrimitive)?.content ?: value.toString(),
+                                        value = value,
                                         onValueChange = {},
                                         placeholder = "",
                                         label = key,
