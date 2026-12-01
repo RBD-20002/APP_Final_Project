@@ -113,8 +113,7 @@ fun AppNavHost(
                 LoginScreen(
                     uiState = state,
                     onEvent = vm::onEvent,
-                    onNavigateToRegister = { actions.toRegister() },
-                    onLoginSuccess = { actions.toCategory() }
+                    onNavigateToRegister = { actions.toRegister() }
                 )
             }
 
