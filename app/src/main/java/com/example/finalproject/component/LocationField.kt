@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -58,7 +57,7 @@ fun LocationField(
                 .size(56.dp)
                 .clip( RoundedCornerShape(16.dp))
                 .background(GlassStyles.tealGradient)
-                .border(1.dp, GlassStyles.Unknowm9,  RoundedCornerShape(16.dp))
+                .border(1.dp, GlassStyles.MintBorder,  RoundedCornerShape(16.dp))
                 .clickable {
                     if (value.isNotBlank()) {
                         val uri = Uri.parse("geo:0,0?q=${Uri.encode(value)}")

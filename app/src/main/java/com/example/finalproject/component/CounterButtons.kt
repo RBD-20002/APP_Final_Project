@@ -34,7 +34,7 @@ fun CounterButtons(
             modifier = Modifier
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(GlassStyles.Unknowm6)
+                .background(GlassStyles.CounterDecreaseSurface)
                 .border(1.5.dp, Color.White.copy(alpha = 0.75f), CircleShape)
                 .clickable(onClick = onDecrease),
             contentAlignment = Alignment.Center
@@ -51,7 +51,7 @@ fun CounterButtons(
             modifier = Modifier
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(GlassStyles.Unknowm1)
+                .background(GlassStyles.SelectedChipSurface)
                 .border(1.5.dp, GlassStyles.CyanAccent, CircleShape)
                 .clickable(onClick = onIncrease),
             contentAlignment = Alignment.Center

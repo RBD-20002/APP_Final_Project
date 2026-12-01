@@ -35,10 +35,10 @@ fun FileActionButtons(
                 .weight(1f)
                 .height(46.dp),
             shape = buttonShape,
-            border = BorderStroke(1.2.dp, GlassStyles.Unknowm8),
+            border = BorderStroke(1.2.dp, GlassStyles.ImportButtonBorder),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = GlassStyles.Unknowm3,
-                contentColor = GlassStyles.Unknowm4
+                containerColor = GlassStyles.ImportButtonSurface,
+                contentColor = GlassStyles.ImportButtonText
             )
         ) {
             Text(
@@ -57,7 +57,7 @@ fun FileActionButtons(
             shape = buttonShape,
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = GlassStyles.Unknowm5,
+                containerColor = GlassStyles.ExportButtonSurface,
                 contentColor = Color.White
             )
         ) {

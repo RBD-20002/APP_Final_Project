@@ -64,7 +64,7 @@ fun CustomCheckBox(
                 Icon(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
-                    tint = GlassStyles.Unknowm2,
+                    tint = GlassStyles.CheckmarkDark,
                     modifier = Modifier.size(14.dp)
                 )
             }

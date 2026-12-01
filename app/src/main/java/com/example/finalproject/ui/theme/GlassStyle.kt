@@ -7,31 +7,35 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 object GlassStyles {
+    //ACENTOS Y ESTADOS
     val CyanAccent = Color(0xFF2EE6D6)
     val MintTint = Color(0xFFCCFBF1)
     val ErrorRed = Color(0xFFFF6B6B)
     val DeleteCoral = Color(0xFFFF6B5E)
+    val MintBorder = Color(0x80CCFBF1)
+
+    //TEXTOS Y ICONOS
     val TextSecondary = Color(0xFFCBD5E1)
     val TextMuted = Color(0xFF94A3B8)
+    val PlaceholderIconTint = Color(0xFF64748B)
     val DarkText = Color(0xFF0B1922)
+    val CheckmarkDark = Color(0xFF0F172A)
+    val ImportButtonText = Color(0xFF99F6E4)
+
+    //SUPERFICIES OSCURAS Y BOTONES SECUNDARIOS
     val DarkSurface = Color(0xE6151C28)
+    val ThumbnailSurface = Color(0xFF151C28)
     val InputSurface = Color(0xCC1B2230)
     val InputSurfaceUnfocused = Color(0xB31B2230)
     val DropdownSurface = Color(0xFF1E293B)
+    val SearchPopupSurface = Color(0xE61E293B)
+    val SelectedChipSurface = Color(0x4D14B8A6)
+    val ImportButtonSurface = Color(0x66152230)
+    val ExportButtonSurface = Color(0x80334155)
 
-    //UNKNOWM
-    val Unknowm1 = Color(0x4D14B8A6)
-    val Unknowm2 = Color(0xFF0F172A)
-    val Unknowm3 = Color(0x66152230)
-    val Unknowm4 = Color(0xFF99F6E4)
-    val Unknowm5 = Color(0x80334155)
-    val Unknowm6 = Color(0x5964748B)
-    val Unknowm7 = Color(0x80262F3F)
-    val Unknowm8 = Color(0x805EEAD4)
-    val Unknowm9 = Color(0x80CCFBF1)
-    val Unknowm10 = Color(0xFF64748B)
-    val Unknowm11 = Color(0xFF151C28)
-    val Unknowm12 = Color(0xE61E293B)
+    val CounterDecreaseSurface = Color(0x5964748B)
+    val SecondaryButtonSurface = Color(0x80262F3F)
+    val ImportButtonBorder = Color(0x805EEAD4)
 
     val Background = Brush.verticalGradient(
         colors = listOf(

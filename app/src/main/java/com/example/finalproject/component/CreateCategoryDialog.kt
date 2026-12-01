@@ -81,7 +81,7 @@ fun CreateCategoryDialog(
                         .aspectRatio(1f)
                         .clip(iconShape)
                         .background(
-                            if (isSelected) GlassStyles.Unknowm1 else GlassStyles.InputSurface
+                            if (isSelected) GlassStyles.SelectedChipSurface else GlassStyles.InputSurface
                         )
                         .border(
                             width = if (isSelected) 1.5.dp else 1.dp,

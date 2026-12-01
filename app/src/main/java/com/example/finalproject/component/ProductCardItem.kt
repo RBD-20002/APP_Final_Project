@@ -64,7 +64,7 @@ fun ProductCardItem(
                 modifier = Modifier
                     .size(72.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(GlassStyles.Unknowm11),
+                    .background(GlassStyles.ThumbnailSurface),
                 contentAlignment = Alignment.Center
             ) {
                 if (!imageUrl.isNullOrBlank()) {
@@ -78,7 +78,7 @@ fun ProductCardItem(
                     Icon(
                         imageVector = Icons.Default.Image,
                         contentDescription = "IMAGEN",
-                        tint = GlassStyles.Unknowm10,
+                        tint = GlassStyles.PlaceholderIconTint,
                         modifier = Modifier.size(30.dp)
                     )
                 }
