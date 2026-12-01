@@ -68,8 +68,7 @@ class PdfExportUseCase @Inject constructor(
                     }
 
                     product.dynamicAttributes.forEach { (key, value) ->
-                        val cleanValue = (value as? JsonPrimitive)?.content ?: value.toString()
-                        append("${key.uppercase()}: $cleanValue\n")
+                        append("${key.uppercase()}: $value\n")
                     }
                 }.trim()
 

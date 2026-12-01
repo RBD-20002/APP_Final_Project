@@ -53,14 +53,14 @@ class CsvImportUseCase @Inject constructor(
                     val market = tokens[3].trim()
                     if (market.isBlank()) throw Exception("Error en la fila $lineNumber: La tienda está vacía.")
 
-                    var status = "NONE"
-                    if (tokens.size > 4 && tokens[4].isNotBlank()) {
-                        val parsedStatus = tokens[4].trim().uppercase()
-                        if (parsedStatus in listOf("SAVED", "BORROWED", "GUARDADO", "PRESTADA", "NINGUNO")) {
-                            status = if (parsedStatus == "GUARDADO") "SAVED"
-                            else if (parsedStatus == "PRESTADA") "BORROWED"
-                            else parsedStatus
+                    val status = if (tokens.size > 4 && tokens[4].isNotBlank()) {
+                        when (tokens[4].trim().uppercase()) {
+                            "GUARDADO" -> "GUARDADO"
+                            "PRESTADO", "PRESTADA" -> "PRESTADO"
+                            else -> "NINGUNO"
                         }
+                    } else {
+                        "NINGUNO"
                     }
 
                     val dynamicMap = mutableMapOf<String, JsonPrimitive>()
