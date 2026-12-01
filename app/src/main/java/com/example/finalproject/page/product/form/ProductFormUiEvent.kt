@@ -8,7 +8,6 @@ sealed interface ProductFormUiEvent {
     data class OnAmountChanged(val amount: String) : ProductFormUiEvent
     data class OnPriceChanged(val price: String) : ProductFormUiEvent
     data class OnMarketNameChanged(val marketName: String) : ProductFormUiEvent
-    data class OnStatusChanged(val status: String?) : ProductFormUiEvent
     data class OnAddAttribute(val key: String, val type: AttributeType) : ProductFormUiEvent
     data class OnUpdateAttributeValue(val index: Int, val value: String) : ProductFormUiEvent
     data class OnRemoveAttribute(val index: Int) : ProductFormUiEvent

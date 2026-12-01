@@ -31,37 +31,68 @@ class ProductFormViewModel @Inject constructor(
             is ProductFormUiEvent.InitForm -> {
                 if (event.idProduct != null) {
                     viewModelScope.launch {
-                        _uiState.update { it.copy(isLoading = true, productId = event.idProduct, idCategory = event.idCategory, idUser = event.idUser) }
+                        _uiState.update {
+                            it.copy(
+                                isLoading = true,
+                                productId = event.idProduct,
+                                idCategory = event.idCategory,
+                                idUser = event.idUser
+                            )
+                        }
                         val result = productRepository.getProductByUser()
 
                         result.onSuccess { list ->
                             val p = list.find { it.idProduct == event.idProduct }
                             if (p != null) {
-                                val attributes = p.dynamicAttributes.map { (key, value) ->
-                                    val strVal = (value as? JsonPrimitive)?.content ?: value.toString()
-                                    val type = when {
-                                        strVal in listOf("NONE", "SAVED", "BORROWED", "GUARDADO", "PRESTADA", "PRESTADO", "NINGUNO") -> AttributeType.STATUS
-                                        strVal.matches(Regex("""\d{1,2}/\d{1,2}/\d{4}""")) -> AttributeType.DATE
-                                        else -> AttributeType.TEXT
-                                    }
-                                    DynamicAttributeItem(key = key, value = strVal, type = type)
+                                val attributes = p.dynamicAttributes
+                                    .filterKeys { !it.equals("ESTADO", ignoreCase = true) }
+                                    .map { (key, value) ->
+                                        val strVal = (value as? JsonPrimitive)?.content ?: value.toString()
+                                        val type = if (strVal.matches(Regex("""\d{1,2}/\d{1,2}/\d{4}"""))) {
+                                            AttributeType.DATE
+                                        } else {
+                                            AttributeType.TEXT
+                                        }
+                                        DynamicAttributeItem(key = key, value = strVal, type = type)
+                                    }.toMutableList()
+
+                                normalizeStatus(p.proStatus)?.let { validStatus ->
+                                    attributes.add(
+                                        DynamicAttributeItem(
+                                            key = "ESTADO",
+                                            value = validStatus,
+                                            type = AttributeType.STATUS
+                                        )
+                                    )
                                 }
+
                                 _uiState.update {
                                     it.copy(
                                         name = p.proName,
                                         amount = p.proAmount.toString(),
                                         price = p.proPrice.toString(),
                                         marketName = p.proMarketName,
-                                        status = p.proStatus,
                                         imageUrl = p.imageUrl,
                                         dynamicAttributes = attributes,
                                         isLoading = false
                                     )
                                 }
+                            } else {
+                                _uiState.update {
+                                    it.copy(
+                                        isLoading = false,
+                                        errorMessage = "Producto no encontrado"
+                                    )
+                                }
                             }
                         }
                         result.onFailure { e ->
-                            _uiState.update { it.copy(isLoading = false, errorMessage = e.localizedMessage ?: "Error al cargar el producto") }
+                            _uiState.update {
+                                it.copy(
+                                    isLoading = false,
+                                    errorMessage = e.localizedMessage ?: "Error al cargar el producto"
+                                )
+                            }
                         }
                     }
                 } else {
@@ -70,8 +101,7 @@ class ProductFormViewModel @Inject constructor(
                         _uiState.update {
                             it.copy(
                                 idCategory = event.idCategory,
-                                idUser = if (event.idUser.isBlank()) currentUserId else event.idUser,
-                                status = null
+                                idUser = if (event.idUser.isBlank()) currentUserId else event.idUser
                             )
                         }
                     }
@@ -81,20 +111,17 @@ class ProductFormViewModel @Inject constructor(
                 _uiState.update { it.copy(name = event.name, errorMessage = null) }
             }
             is ProductFormUiEvent.OnAmountChanged -> {
-                if(event.amount.isEmpty() || event.amount.all { it.isDigit() }) {
+                if (event.amount.isEmpty() || event.amount.all { it.isDigit() }) {
                     _uiState.update { it.copy(amount = event.amount, errorMessage = null) }
                 }
             }
             is ProductFormUiEvent.OnPriceChanged -> {
-                if(event.price.isEmpty() || event.price.matches(Regex("""^\d*\.?\d*$"""))) {
+                if (event.price.isEmpty() || event.price.matches(Regex("""^\d*\.?\d*$"""))) {
                     _uiState.update { it.copy(price = event.price, errorMessage = null) }
                 }
             }
             is ProductFormUiEvent.OnMarketNameChanged -> {
                 _uiState.update { it.copy(marketName = event.marketName, errorMessage = null) }
-            }
-            is ProductFormUiEvent.OnStatusChanged -> {
-                _uiState.update { it.copy(status = event.status) }
             }
             is ProductFormUiEvent.OnAddAttribute -> {
                 val current = _uiState.value.dynamicAttributes.toMutableList()
@@ -124,14 +151,14 @@ class ProductFormViewModel @Inject constructor(
             }
             is ProductFormUiEvent.OnUpdateAttributeValue -> {
                 val current = _uiState.value.dynamicAttributes.toMutableList()
-                if(event.index in current.indices) {
+                if (event.index in current.indices) {
                     current[event.index] = current[event.index].copy(value = event.value)
                     _uiState.update { it.copy(dynamicAttributes = current) }
                 }
             }
             is ProductFormUiEvent.OnRemoveAttribute -> {
                 val current = _uiState.value.dynamicAttributes.toMutableList()
-                if(event.index in current.indices) {
+                if (event.index in current.indices) {
                     current.removeAt(event.index)
                     _uiState.update { it.copy(dynamicAttributes = current) }
                 }
@@ -191,10 +218,11 @@ class ProductFormViewModel @Inject constructor(
             return
         }
 
-        val finalStatus = if (state.status.isNullOrBlank() || state.status == "NINGUNO") "NONE" else state.status
+        val statusItem = state.dynamicAttributes.find { it.type == AttributeType.STATUS }
+        val finalStatus = normalizeStatus(statusItem?.value) ?: "NINGUNO"
 
         val dynamicMap = state.dynamicAttributes
-            .filter { it.key.isNotBlank() }
+            .filter { it.key.isNotBlank() && it.type != AttributeType.STATUS }
             .associate { it.key to JsonPrimitive(it.value) }
 
         viewModelScope.launch {
@@ -207,7 +235,7 @@ class ProductFormViewModel @Inject constructor(
                     proAmount = amount,
                     proPrice = price,
                     proMarketName = marketName,
-                    proStatus = finalStatus ?: "NONE",
+                    proStatus = finalStatus,
                     imageUrl = state.imageUrl ?: "",
                     idCategory = state.idCategory,
                     idUser = state.idUser,
@@ -224,14 +252,13 @@ class ProductFormViewModel @Inject constructor(
                         it.copy(isLoading = false, errorMessage = e.localizedMessage ?: "Error al actualizar el producto")
                     }
                 }
-
             } else {
                 val createDTO = ProductCreateDTO(
                     proName = name,
                     proAmount = amount,
                     proPrice = price,
                     proMarketName = marketName,
-                    proStatus = finalStatus ?: "NONE",
+                    proStatus = finalStatus,
                     imageUrl = state.imageUrl ?: "",
                     idCategory = state.idCategory,
                     idUser = state.idUser,
@@ -250,5 +277,11 @@ class ProductFormViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    private fun normalizeStatus(raw: String?): String? = when (raw?.trim()?.uppercase()) {
+        "GUARDADO" -> "GUARDADO"
+        "PRESTADO", "PRESTADA" -> "PRESTADO"
+        else -> null
     }
 }
