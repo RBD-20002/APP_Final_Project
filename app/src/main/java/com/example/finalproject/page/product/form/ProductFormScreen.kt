@@ -116,7 +116,6 @@ fun ProductFormScreen(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     val addShape = RoundedCornerShape(16.dp)
-                    val cyanGlow = Color(0xFF2EE6D6)
                     Box(
                         modifier = Modifier
                             .size(54.dp)
@@ -124,12 +123,12 @@ fun ProductFormScreen(
                             .shadow(
                                 elevation = 14.dp,
                                 shape = addShape,
-                                ambientColor = cyanGlow,
-                                spotColor = cyanGlow
+                                ambientColor = GlassStyles.CyanAccent,
+                                spotColor = GlassStyles.CyanAccent
                             )
                             .clip(addShape)
                             .background(GlassStyles.TealGlassGradient)
-                            .border(1.5.dp, cyanGlow, addShape)
+                            .border(1.5.dp, GlassStyles.CyanAccent, addShape)
                             .clickable { onEvent(ProductFormUiEvent.OnOpenAttributeDialog) },
                         contentAlignment = Alignment.Center
                     ) {
