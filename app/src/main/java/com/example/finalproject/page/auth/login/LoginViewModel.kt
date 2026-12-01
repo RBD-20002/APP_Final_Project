@@ -41,6 +41,7 @@ class LoginViewModel @Inject constructor(
     private fun performLogin() {
         val email = _uiState.value.email.trim()
         val password = _uiState.value.password
+        val remember = _uiState.value.rememberLogin
 
         if (email.isBlank() || password.isBlank()) {
             _uiState.update { it.copy(errorMessage = "Por favor, completa todos los campos.") }
@@ -50,7 +51,7 @@ class LoginViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            val result = authRepository.login(email, password)
+            val result = authRepository.login(email, password, remember)
 
             result.onSuccess { session ->
                 _uiState.update {
