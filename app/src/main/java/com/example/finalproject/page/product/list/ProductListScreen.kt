@@ -23,6 +23,7 @@ import com.example.finalproject.model.Product
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
 import com.example.finalproject.component.FileActionButtons
+import java.util.Locale.getDefault
 
 @Composable
 fun ProductListScreen(
@@ -53,13 +54,17 @@ fun ProductListScreen(
         ) {
             Search(
                 textFieldState = searchState,
+                onQueryChange = { query ->
+                    onEvent(ProductListUiEvent.OnSearchQueryChanged(query))
+                },
                 onSearch = { query ->
                     onEvent(ProductListUiEvent.OnSearchSubmitted(query))
                 },
                 searchResults = uiState.searchSuggestions,
-                isExpanded = false,
                 placeholderText = if (uiState.catName.isNotBlank()) {
-                    stringResource(id = R.string.list_search_in_category, uiState.catName)
+                    stringResource(id = R.string.list_search_in_category,
+                        uiState.catName.uppercase(getDefault())
+                    )
                 } else {
                     stringResource(id = R.string.list_search_all)
                 },
