@@ -1,4 +1,4 @@
-package com.example.finalproject.model
+package com.example.finalproject.navigation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

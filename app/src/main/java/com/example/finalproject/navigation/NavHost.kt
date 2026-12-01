@@ -22,8 +22,6 @@ import androidx.navigation.toRoute
 import com.example.finalproject.component.BottomBar
 import com.example.finalproject.component.MainScaffold
 import com.example.finalproject.model.BottomNavItem
-import com.example.finalproject.model.SessionState
-import com.example.finalproject.model.SessionViewModel
 import com.example.finalproject.page.auth.login.LoginScreen
 import com.example.finalproject.page.auth.login.LoginViewModel
 import com.example.finalproject.page.auth.register.RegisterScreen

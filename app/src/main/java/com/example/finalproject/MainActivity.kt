@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.example.finalproject.model.SessionViewModel
+import com.example.finalproject.navigation.SessionViewModel
 import com.example.finalproject.navigation.AppNavHost
 import com.example.finalproject.ui.theme.FinalProjectTheme
 import dagger.hilt.android.AndroidEntryPoint

@@ -1,4 +1,6 @@
-package com.example.finalproject.model
+package com.example.finalproject.navigation
+
+import com.example.finalproject.model.UserSession
 
 sealed interface SessionState {
     data object Loading: SessionState
