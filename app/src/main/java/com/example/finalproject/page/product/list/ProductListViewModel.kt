@@ -66,10 +66,10 @@ class ProductListViewModel @Inject constructor(
         }
     }
 
-    private fun loadProductsByCategory (idUser: String, idCategory: String, catName: String) {
+    private fun loadProductsByCategory(idUser: String, idCategory: String, catName: String, initialError: String? = null) {
         viewModelScope.launch {
             _uiState.update {
-                it.copy( isLoading = true, errorMessage = null, idCategory = idCategory, catName = catName)
+                it.copy(isLoading = true, errorMessage = initialError, idCategory = idCategory, catName = catName)
             }
 
             val result = productRepository.getProductByUser()
@@ -234,22 +234,35 @@ class ProductListViewModel @Inject constructor(
             val parseResult = csvImportUseCase(uri, idCategory, idUser)
 
             parseResult.onSuccess { parsedProducts ->
-                var hasErrors = false
+                if (parsedProducts.isEmpty()) {
+                    _uiState.update {
+                        it.copy(isLoading = false, errorMessage = "El archivo CSV no contiene productos.")
+                    }
+                    return@onSuccess
+                }
+
+                var createdCount = 0
+                var failedCount = 0
 
                 for (dto in parsedProducts) {
                     val createResult = productRepository.createProduct(dto)
-                    if (createResult.isFailure) {
-                        hasErrors = true
-                        break
+                    if (createResult.isSuccess) {
+                        createdCount++
+                    } else {
+                        failedCount++
                     }
                 }
 
-                if (hasErrors) {
-                    _uiState.update {
-                        it.copy(isLoading = false, errorMessage = "Error de red al subir algunos productos.")
-                    }
+                val errorMsg = if (failedCount > 0) {
+                    "Se importaron $createdCount de ${parsedProducts.size} productos."
                 } else {
-                    loadProductsByCategory(idUser, idCategory, state.catName)
+                    null
+                }
+
+                if (createdCount > 0) {
+                    loadProductsByCategory(idUser, idCategory, state.catName, initialError = errorMsg)
+                } else {
+                    _uiState.update { it.copy(isLoading = false, errorMessage = errorMsg) }
                 }
             }
 

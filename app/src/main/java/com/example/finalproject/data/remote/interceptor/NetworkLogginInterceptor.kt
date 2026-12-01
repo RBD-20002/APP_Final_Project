@@ -2,11 +2,15 @@ package com.example.finalproject.data.remote.interceptor
 
 import okhttp3.logging.HttpLoggingInterceptor
 
-object NetworkLogginInterceptor {
+object NetworkLoggingInterceptor {
 
-    fun create(): HttpLoggingInterceptor {
+    fun create(enabled: Boolean = true): HttpLoggingInterceptor {
         return HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
+            level = if (enabled) {
+                HttpLoggingInterceptor.Level.BODY
+            } else {
+                HttpLoggingInterceptor.Level.NONE
+            }
         }
     }
 }

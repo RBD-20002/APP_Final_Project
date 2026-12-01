@@ -62,18 +62,30 @@ class SessionDataStore(private val dataStore: DataStore<Preferences>) {
         }
     }
 
-    suspend fun getUserId(): String? {
-        return userSession.map { it?.idUser }.firstOrNull()
-    }
-
-    suspend fun getToken(): String? {
-        return userSession.map { it?.token }.firstOrNull()
-    }
-
     suspend fun clearSession() {
         memorySession.value = null
         dataStore.edit { preferences ->
             preferences.clear()
         }
+    }
+
+    fun getCachedToken(): String? = memorySession.value?.token
+
+    suspend fun getUserId(): String? {
+        memorySession.value?.idUser?.let { return it }
+        val session = userSession.firstOrNull()
+        if (session != null) {
+            memorySession.value = session
+        }
+        return session?.idUser
+    }
+
+    suspend fun getToken(): String? {
+        memorySession.value?.token?.let { return it }
+        val session = userSession.firstOrNull()
+        if (session != null) {
+            memorySession.value = session
+        }
+        return session?.token
     }
 }

@@ -8,13 +8,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -61,19 +58,11 @@ fun DynamicAttributeGrid(
             Box(modifier = Modifier.weight(1f)) {
                 when (item.type) {
                     AttributeType.TEXT -> {
-                        OutlinedTextField(
+                        CustomInputField(
                             value = item.value,
                             onValueChange = onValueChange,
-                            placeholder = {
-                                Text(
-                                    text = stringResource(id = R.string.form_attr_value_placeholder),
-                                    fontSize = 15.sp
-                                )
-                            },
-                            shape = RoundedCornerShape(14.dp),
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = GlassStyles.inputColors()
+                            placeholder = stringResource(id = R.string.form_attr_value_placeholder),
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
 
@@ -92,19 +81,12 @@ fun DynamicAttributeGrid(
                             )
                         }
 
-                        OutlinedTextField(
-                            value = item.value.ifBlank { "" },
+                        CustomInputField(
+                            value = item.value,
                             onValueChange = {},
+                            placeholder = stringResource(id = R.string.form_attr_date_placeholder),
                             readOnly = true,
-                            placeholder = {
-                                Text(
-                                    text = stringResource(id = R.string.form_attr_date_placeholder),
-                                    fontSize = 15.sp
-                                )
-                            },
-                            shape = RoundedCornerShape(14.dp),
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth(),
+                            colors = GlassStyles.inputColors(),
                             trailingIcon = {
                                 IconButton(onClick = { dateDialog.show() }) {
                                     Icon(
@@ -114,7 +96,7 @@ fun DynamicAttributeGrid(
                                     )
                                 }
                             },
-                            colors = GlassStyles.inputColors()
+                            modifier = Modifier.fillMaxWidth()
                         )
                     }
 
