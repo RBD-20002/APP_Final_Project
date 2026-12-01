@@ -40,6 +40,9 @@ fun CategoryScreen(
                 textFieldState = searchState,
                 placeholderText = stringResource(id = R.string.category_search_placeholder),
                 searchResults = uiState.searchSuggestions,
+                onQueryChange = { query ->
+                    onEvent(CategoryUiEvent.OnSearchQueryChange(query))
+                },
                 onSearch = { query ->
                     onEvent(CategoryUiEvent.OnSearchSubmit(query))
                 },
