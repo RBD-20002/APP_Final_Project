@@ -19,10 +19,31 @@ object GlassStyles {
     val InputSurfaceUnfocused = Color(0xB31B2230)
     val DropdownSurface = Color(0xFF1E293B)
 
+    //UNKNOWM
+    val Unknowm1 = Color(0x4D14B8A6)
+    val Unknowm2 = Color(0xFF0F172A)
+    val Unknowm3 = Color(0x66152230)
+    val Unknowm4 = Color(0xFF99F6E4)
+    val Unknowm5 = Color(0x80334155)
+    val Unknowm6 = Color(0x5964748B)
+    val Unknowm7 = Color(0x80262F3F)
+    val Unknowm8 = Color(0x805EEAD4)
+    val Unknowm9 = Color(0x80CCFBF1)
+    val Unknowm10 = Color(0xFF64748B)
+    val Unknowm11 = Color(0xFF151C28)
+    val Unknowm12 = Color(0xE61E293B)
+
     val Background = Brush.verticalGradient(
         colors = listOf(
             Color(0x99525E70),
             Color(0xB327303F)
+        )
+    )
+
+    val tealGradient = Brush.linearGradient(
+        colors = listOf(
+            Color(0xFF3BF0E4),
+            Color(0xFF0D9488)
         )
     )
 
@@ -33,6 +54,13 @@ object GlassStyles {
         )
     )
 
+    val imageBg = Brush.verticalGradient(
+        colors = listOf(
+            Color(0xCC242E3F),
+            Color(0xE6121824)
+        )
+    )
+
     val AddBackground = Brush.verticalGradient(
         colors = listOf(
             Color(0xFF155E63).copy(alpha = 0.60f),
@@ -40,7 +68,6 @@ object GlassStyles {
         )
     )
 
-    // Degradados de acción
     val PrimaryButtonGradient = Brush.horizontalGradient(
         colors = listOf(
             Color(0xFF3BF0E4),
@@ -64,6 +91,20 @@ object GlassStyles {
 
     val SearchFocused = Color(0xB327303F)
     val SearchUnfocused = Color(0x993B4758)
+
+    @Composable
+    fun searchColors(): TextFieldColors =
+        OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = SearchFocused,
+            unfocusedContainerColor = SearchUnfocused,
+            focusedTextColor = Color.White,
+            unfocusedTextColor = Color.White,
+            focusedPlaceholderColor = TextSecondary,
+            unfocusedPlaceholderColor = TextMuted,
+            focusedBorderColor = CyanAccent,
+            unfocusedBorderColor = Color.White.copy(alpha = 0.35f),
+            cursorColor = CyanAccent
+        )
 
     @Composable
     fun inputColors(readOnly: Boolean = false): TextFieldColors =

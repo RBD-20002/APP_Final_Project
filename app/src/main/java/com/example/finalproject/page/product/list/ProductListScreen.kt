@@ -23,6 +23,7 @@ import com.example.finalproject.model.Product
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
 import com.example.finalproject.component.FileActionButtons
+import com.example.finalproject.ui.theme.GlassStyles
 import java.util.Locale.getDefault
 
 @Composable
@@ -89,7 +90,7 @@ fun ProductListScreen(
             if (uiState.errorMessage != null) {
                 Text(
                     text = uiState.errorMessage,
-                    color = Color.Red,
+                    color = GlassStyles.ErrorRed,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                 )
@@ -108,7 +109,7 @@ fun ProductListScreen(
         if (uiState.isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
-                color = Color.Black
+                color = GlassStyles.CyanAccent
             )
         }
 
@@ -116,7 +117,7 @@ fun ProductListScreen(
             Text(
                 text = stringResource(id = R.string.list_empty_state),
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color.Gray,
+                color = GlassStyles.TextSecondary,
                 modifier = Modifier.align(Alignment.Center)
             )
         }

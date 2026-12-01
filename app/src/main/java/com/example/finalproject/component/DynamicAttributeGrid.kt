@@ -45,7 +45,7 @@ fun DynamicAttributeGrid(
             fontWeight = FontWeight.SemiBold,
             fontSize = 13.sp,
             letterSpacing = 0.8.sp,
-            color = Color(0xFFCBD5E1)
+            color = GlassStyles.TextSecondary
         )
 
         Spacer(modifier = Modifier.height(6.dp))
@@ -92,7 +92,7 @@ fun DynamicAttributeGrid(
                                     Icon(
                                         imageVector = Icons.Default.DateRange,
                                         contentDescription = "FECHA",
-                                        tint = Color(0xFF2EE6D6)
+                                        tint = GlassStyles.CyanAccent
                                     )
                                 }
                             },

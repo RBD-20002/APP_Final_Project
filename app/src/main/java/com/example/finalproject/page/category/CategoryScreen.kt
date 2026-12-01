@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun CategoryScreen(
@@ -57,7 +58,7 @@ fun CategoryScreen(
             if (uiState.errorMessage != null) {
                 Text(
                     text = uiState.errorMessage,
-                    color = Color.Red,
+                    color = GlassStyles.ErrorRed,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                 )
@@ -78,7 +79,7 @@ fun CategoryScreen(
         if (uiState.isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
-                color = Color.Black
+                color = GlassStyles.CyanAccent
             )
         }
 

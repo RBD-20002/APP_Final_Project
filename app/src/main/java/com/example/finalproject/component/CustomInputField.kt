@@ -42,7 +42,7 @@ fun CustomInputField(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
                 letterSpacing = 0.8.sp,
-                color = Color(0xFFCBD5E1)
+                color = GlassStyles.TextSecondary
             )
             Spacer(modifier = Modifier.height(6.dp))
         }
@@ -56,7 +56,7 @@ fun CustomInputField(
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        tint = Color(0xFF94A3B8)
+                        tint = GlassStyles.TextMuted
                     )
                 }
             },

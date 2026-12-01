@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun ButtomDelete(
@@ -23,7 +24,6 @@ fun ButtomDelete(
     modifier: Modifier = Modifier
 ) {
     val shape = RoundedCornerShape(16.dp)
-    val coralRed = Color(0xFFFF6B5E)
 
     Box(
         modifier = modifier
@@ -31,19 +31,19 @@ fun ButtomDelete(
             .shadow(
                 elevation = 12.dp,
                 shape = shape,
-                ambientColor = coralRed,
-                spotColor = coralRed
+                ambientColor = GlassStyles.DeleteCoral,
+                spotColor = GlassStyles.DeleteCoral
             )
             .clip(shape)
-            .background(Color(0xE6151C28))
-            .border(1.8.dp, coralRed, shape)
+            .background(GlassStyles.DarkSurface)
+            .border(1.8.dp, GlassStyles.DeleteCoral, shape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = Icons.Default.Delete,
             contentDescription = "BORRAR ATRIBUTO",
-            tint = coralRed
+            tint = GlassStyles.DeleteCoral
         )
     }
 }

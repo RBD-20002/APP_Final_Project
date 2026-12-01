@@ -121,7 +121,7 @@ fun RegisterScreen(
                     Text(
                         text = uiState.errorMessage,
                         fontSize = 13.sp,
-                        color = Color(0xFFFF6B6B)
+                        color = GlassStyles.ErrorRed
                     )
                 }
 
@@ -141,7 +141,7 @@ fun RegisterScreen(
         if (uiState.isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
-                color = Color(0xFF2EE6D6)
+                color = GlassStyles.CyanAccent
             )
         }
     }

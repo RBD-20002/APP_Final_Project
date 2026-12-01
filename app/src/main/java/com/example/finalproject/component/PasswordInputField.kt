@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun PasswordInputField(
@@ -46,7 +47,7 @@ fun PasswordInputField(
                 Icon(
                     imageVector = icon,
                     contentDescription = description,
-                    tint = Color(0xFF94A3B8)
+                    tint = GlassStyles.TextMuted
                 )
             }
         }

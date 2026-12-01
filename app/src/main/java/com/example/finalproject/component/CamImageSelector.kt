@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
+import com.example.finalproject.ui.theme.GlassStyles
 import java.io.File
 
 @Composable
@@ -44,20 +45,7 @@ fun CamImageSelector(
     val context = LocalContext.current
     val authority = "${context.packageName}.fileprovider"
     var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
-
     val boxShape = RoundedCornerShape(22.dp)
-    val imageBg = Brush.verticalGradient(
-        colors = listOf(
-            Color(0xCC242E3F),
-            Color(0xE6121824)
-        )
-    )
-    val glassBorder = Brush.verticalGradient(
-        colors = listOf(
-            Color.White.copy(alpha = 0.45f),
-            Color.White.copy(alpha = 0.20f)
-        )
-    )
 
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -81,8 +69,8 @@ fun CamImageSelector(
             modifier = Modifier
                 .size(150.dp)
                 .clip(boxShape)
-                .background(imageBg)
-                .border(1.5.dp, glassBorder, boxShape)
+                .background(GlassStyles.imageBg)
+                .border(1.5.dp, GlassStyles.Border, boxShape)
                 .clickable(enabled = !isReadOnly) { galleryLauncher.launch("image/*") },
             contentAlignment = Alignment.Center
         ) {
@@ -111,11 +99,7 @@ fun CamImageSelector(
                     .offset(y = (-6).dp)
                     .size(38.dp)
                     .clip(badgeShape)
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(Color(0xFF3BF0E4), Color(0xFF0D9488))
-                        )
-                    )
+                    .background(GlassStyles.TealActionGradient)
                     .border(1.5.dp, Color.White.copy(alpha = 0.7f), badgeShape)
                     .clickable {
                         val uri = context.createTempPictureUri(authority)
@@ -127,7 +111,7 @@ fun CamImageSelector(
                 Icon(
                     imageVector = Icons.Default.CameraAlt,
                     contentDescription = "CAMARA",
-                    tint = Color(0xFF0B1922),
+                    tint = GlassStyles.DarkText,
                     modifier = Modifier.size(20.dp)
                 )
             }

@@ -21,7 +21,7 @@ import com.example.finalproject.ui.theme.GlassStyles
 fun AddCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    borderColor: Color = Color(0xFF2EE6D6),
+    borderColor: Color = GlassStyles.CyanAccent,
 ) {
     val cardShape = RoundedCornerShape(20.dp)
 
@@ -36,7 +36,7 @@ fun AddCard(
         Icon(
             imageVector = Icons.Default.Add,
             contentDescription = "AGREGAR",
-            tint = Color(0xFFCCFBF1),
+            tint = GlassStyles.MintTint,
             modifier = Modifier.size(44.dp)
         )
     }

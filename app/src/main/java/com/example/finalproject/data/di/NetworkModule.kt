@@ -5,7 +5,7 @@ import com.example.finalproject.data.remote.api.AuthApiService
 import com.example.finalproject.data.remote.api.CategoryApiService
 import com.example.finalproject.data.remote.api.ProductApiService
 import com.example.finalproject.data.remote.interceptor.AuthInterceptor
-import com.example.finalproject.data.remote.interceptor.NetworkLogginInterceptor
+import com.example.finalproject.data.remote.interceptor.NetworkLoggingInterceptor
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -41,7 +41,7 @@ object NetworkModule {
     fun provideOkHttpClient(sessionDataStore: SessionDataStore): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(AuthInterceptor(sessionDataStore = sessionDataStore))
-            .addInterceptor(NetworkLogginInterceptor.create())
+            .addInterceptor(NetworkLoggingInterceptor.create())
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)

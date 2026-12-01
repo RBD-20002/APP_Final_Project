@@ -111,7 +111,7 @@ fun Search(
                             Icon(
                                 imageVector = Icons.Default.Close,
                                 contentDescription = "LIMPIAR",
-                                tint = Color(0xFF94A3B8)
+                                tint = GlassStyles.TextMuted
                             )
                         }
                     }
@@ -126,22 +126,12 @@ fun Search(
                         Icon(
                             imageVector = Icons.Default.Search,
                             contentDescription = "BUSCAR",
-                            tint = Color(0xFFCBD5E1)
+                            tint = GlassStyles.TextSecondary
                         )
                     }
                 }
             },
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = GlassStyles.SearchFocused,
-                unfocusedContainerColor = GlassStyles.SearchUnfocused,
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
-                focusedPlaceholderColor = Color(0xFFCBD5E1),
-                unfocusedPlaceholderColor = Color(0xFF94A3B8),
-                focusedBorderColor = Color(0xFF2EE6D6),
-                unfocusedBorderColor = Color.White.copy(alpha = 0.35f),
-                cursorColor = Color(0xFF2EE6D6)
-            ),
+            colors = GlassStyles.searchColors(),
             modifier = Modifier
                 .fillMaxWidth()
                 .onGloballyPositioned { coordinates ->
@@ -172,7 +162,7 @@ fun Search(
                     shape = RoundedCornerShape(14.dp),
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.30f)),
                     elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xE61E293B)),
+                    colors = CardDefaults.cardColors(containerColor = GlassStyles.Unknowm12),
                     modifier = Modifier
                         .width(popupWidth)
                         .heightIn(max = 200.dp)

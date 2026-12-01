@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.finalproject.R
+import com.example.finalproject.ui.theme.GlassStyles
 
 data class CategoryIconOption(
     val id: String,
@@ -80,11 +81,11 @@ fun CreateCategoryDialog(
                         .aspectRatio(1f)
                         .clip(iconShape)
                         .background(
-                            if (isSelected) Color(0x4D14B8A6) else Color(0xCC1B2230)
+                            if (isSelected) GlassStyles.Unknowm1 else GlassStyles.InputSurface
                         )
                         .border(
                             width = if (isSelected) 1.5.dp else 1.dp,
-                            color = if (isSelected) Color(0xFF2EE6D6) else Color.White.copy(alpha = 0.24f),
+                            color = if (isSelected) GlassStyles.CyanAccent else Color.White.copy(alpha = 0.24f),
                             shape = iconShape
                         )
                         .clickable { selectedIcon = option },
@@ -94,7 +95,7 @@ fun CreateCategoryDialog(
                         imageVector = option.icon,
                         contentDescription = option.id,
                         modifier = Modifier.size(22.dp),
-                        tint = if (isSelected) Color(0xFFCCFBF1) else Color(0xFF94A3B8)
+                        tint = if (isSelected) GlassStyles.MintTint else GlassStyles.TextMuted
                     )
                 }
             }

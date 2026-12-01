@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun CounterButtons(
@@ -33,7 +34,7 @@ fun CounterButtons(
             modifier = Modifier
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(Color(0x5964748B))
+                .background(GlassStyles.Unknowm6)
                 .border(1.5.dp, Color.White.copy(alpha = 0.75f), CircleShape)
                 .clickable(onClick = onDecrease),
             contentAlignment = Alignment.Center
@@ -50,14 +51,14 @@ fun CounterButtons(
             modifier = Modifier
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(Color(0x4D14B8A6))
-                .border(1.5.dp, Color(0xFF2EE6D6), CircleShape)
+                .background(GlassStyles.Unknowm1)
+                .border(1.5.dp, GlassStyles.CyanAccent, CircleShape)
                 .clickable(onClick = onIncrease),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = "+",
-                color = Color(0xFFCCFBF1),
+                color = GlassStyles.MintTint,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Medium
             )

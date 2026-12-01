@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun LocationField(
@@ -36,13 +37,6 @@ fun LocationField(
     readOnly: Boolean = true
 ) {
     val context = LocalContext.current
-    val buttonShape = RoundedCornerShape(16.dp)
-    val tealGradient = Brush.linearGradient(
-        colors = listOf(
-            Color(0xFF3BF0E4),
-            Color(0xFF0D9488)
-        )
-    )
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -62,9 +56,9 @@ fun LocationField(
         Box(
             modifier = Modifier
                 .size(56.dp)
-                .clip(buttonShape)
-                .background(tealGradient)
-                .border(1.dp, Color(0x80CCFBF1), buttonShape)
+                .clip( RoundedCornerShape(16.dp))
+                .background(GlassStyles.tealGradient)
+                .border(1.dp, GlassStyles.Unknowm9,  RoundedCornerShape(16.dp))
                 .clickable {
                     if (value.isNotBlank()) {
                         val uri = Uri.parse("geo:0,0?q=${Uri.encode(value)}")

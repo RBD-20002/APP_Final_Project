@@ -59,7 +59,7 @@ fun StatusDropdownSelector(
                 onDismissRequest = { expanded = false },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF1E293B))
+                    .background(GlassStyles.DropdownSurface)
             ) {
                 options.forEach { option ->
                     DropdownMenuItem(

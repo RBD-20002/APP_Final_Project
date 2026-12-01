@@ -70,7 +70,7 @@ fun ProductDetailScreen(
             if (uiState.errorMessage != null) {
                 Text(
                     text = uiState.errorMessage,
-                    color = Color(0xFFFF6B6B),
+                    color = GlassStyles.ErrorRed,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp)
                 )
@@ -157,7 +157,6 @@ fun ProductDetailScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 val editShape = RoundedCornerShape(16.dp)
-                                val cyanGlow = Color(0xFF2EE6D6)
 
                                 Box(
                                     modifier = Modifier
@@ -165,12 +164,12 @@ fun ProductDetailScreen(
                                         .shadow(
                                             elevation = 12.dp,
                                             shape = editShape,
-                                            ambientColor = cyanGlow,
-                                            spotColor = cyanGlow
+                                            ambientColor = GlassStyles.CyanAccent,
+                                            spotColor = GlassStyles.CyanAccent
                                         )
                                         .clip(editShape)
-                                        .background(Color(0xE6151C28))
-                                        .border(1.8.dp, cyanGlow, editShape)
+                                        .background(GlassStyles.DarkSurface)
+                                        .border(1.8.dp, GlassStyles.CyanAccent, editShape)
                                         .clickable { onNavigateToEdit(product) },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -194,7 +193,7 @@ fun ProductDetailScreen(
                 if (!uiState.isLoading && uiState.errorMessage == null) {
                     Text(
                         text = stringResource(id = R.string.detail_error_not_in_list),
-                        color = Color(0xFFCBD5E1),
+                        color = GlassStyles.TextSecondary,
                         modifier = Modifier.padding(top = 40.dp)
                     )
                 }
@@ -204,7 +203,7 @@ fun ProductDetailScreen(
         if (uiState.isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.align(Alignment.Center),
-                color = Color(0xFF2EE6D6)
+                color = GlassStyles.CyanAccent
             )
         }
 

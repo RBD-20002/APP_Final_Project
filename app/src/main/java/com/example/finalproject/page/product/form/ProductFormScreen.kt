@@ -128,11 +128,7 @@ fun ProductFormScreen(
                                 spotColor = cyanGlow
                             )
                             .clip(addShape)
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(Color(0x593BF0E4), Color(0x400D9488))
-                                )
-                            )
+                            .background(GlassStyles.TealGlassGradient)
                             .border(1.5.dp, cyanGlow, addShape)
                             .clickable { onEvent(ProductFormUiEvent.OnOpenAttributeDialog) },
                         contentAlignment = Alignment.Center
@@ -150,7 +146,7 @@ fun ProductFormScreen(
             if (uiState.errorMessage != null) {
                 Text(
                     text = uiState.errorMessage,
-                    color = Color(0xFFFF6B6B)
+                    color = GlassStyles.ErrorRed
                 )
             }
 
@@ -170,7 +166,7 @@ fun ProductFormScreen(
             if (uiState.isLoading) {
                 CircularProgressIndicator(
                     modifier = Modifier.align(Alignment.CenterHorizontally),
-                    color = Color(0xFF2EE6D6)
+                    color = GlassStyles.CyanAccent
                 )
             }
         }

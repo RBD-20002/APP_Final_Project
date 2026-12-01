@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
+import com.example.finalproject.ui.theme.GlassStyles
 
 enum class AttributeType(@StringRes val labelRes: Int, val icon: ImageVector) {
     TEXT(R.string.attr_type_text, Icons.Default.TextFields),
@@ -51,7 +52,7 @@ fun AttributeTypeDialog(
         Text(
             text = stringResource(id = R.string.attr_dialog_select_type),
             fontSize = 14.sp,
-            color = Color(0xFFCBD5E1)
+            color = GlassStyles.TextSecondary
         )
 
         AttributeType.entries.forEach { type ->
@@ -78,7 +79,7 @@ private fun TypeOptionCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(optionShape)
-            .background(Color(0xCC1B2230))
+            .background(GlassStyles.InputSurface)
             .border(width = 1.dp, color = Color.White.copy(alpha = 0.24f), shape = optionShape)
             .clickable(onClick = onClick)
     ) {
@@ -91,7 +92,7 @@ private fun TypeOptionCard(
             Icon(
                 imageVector = type.icon,
                 contentDescription = stringResource(id = type.labelRes),
-                tint = Color(0xFF2EE6D6),
+                tint = GlassStyles.CyanAccent,
                 modifier = Modifier.size(24.dp)
             )
 

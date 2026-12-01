@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun CustomCheckBox(
@@ -51,10 +52,10 @@ fun CustomCheckBox(
             modifier = Modifier
                 .size(20.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(if (checked) Color(0xFF2EE6D6) else Color.Transparent)
+                .background(if (checked) GlassStyles.CyanAccent else Color.Transparent)
                 .border(
                     width = 1.5.dp,
-                    color = if (checked) Color(0xFF2EE6D6) else Color(0xFF94A3B8),
+                    color = if (checked) GlassStyles.CyanAccent else GlassStyles.TextMuted,
                     shape = RoundedCornerShape(4.dp)
                 ),
             contentAlignment = Alignment.Center
@@ -63,7 +64,7 @@ fun CustomCheckBox(
                 Icon(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
-                    tint = Color(0xFF0F172A),
+                    tint = GlassStyles.Unknowm2,
                     modifier = Modifier.size(14.dp)
                 )
             }

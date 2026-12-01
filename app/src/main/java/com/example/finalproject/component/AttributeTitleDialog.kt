@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun AttributeTitleDialog(
@@ -37,7 +38,7 @@ fun AttributeTitleDialog(
         Text(
             text = stringResource(id = R.string.attr_dialog_new_desc),
             fontSize = 14.sp,
-            color = Color(0xFFCBD5E1)
+            color = GlassStyles.TextSecondary
         )
 
         CustomInputField(
@@ -48,7 +49,7 @@ fun AttributeTitleDialog(
                 Icon(
                     imageVector = Icons.Default.Edit,
                     contentDescription = "Icono lápiz",
-                    tint = Color(0xFF2EE6D6)
+                    tint = GlassStyles.CyanAccent
                 )
             },
             modifier = Modifier.fillMaxWidth()

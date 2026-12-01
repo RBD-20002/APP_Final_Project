@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun FileActionButtons(
@@ -34,10 +35,10 @@ fun FileActionButtons(
                 .weight(1f)
                 .height(46.dp),
             shape = buttonShape,
-            border = BorderStroke(1.2.dp, Color(0x805EEAD4)),
+            border = BorderStroke(1.2.dp, GlassStyles.Unknowm8),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = Color(0x66152230),
-                contentColor = Color(0xFF99F6E4)
+                containerColor = GlassStyles.Unknowm3,
+                contentColor = GlassStyles.Unknowm4
             )
         ) {
             Text(
@@ -56,7 +57,7 @@ fun FileActionButtons(
             shape = buttonShape,
             border = BorderStroke(1.dp, Color.White.copy(alpha = 0.22f)),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = Color(0x80334155),
+                containerColor = GlassStyles.Unknowm5,
                 contentColor = Color.White
             )
         ) {

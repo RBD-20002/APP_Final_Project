@@ -64,7 +64,7 @@ fun ProductCardItem(
                 modifier = Modifier
                     .size(72.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFF151C28)),
+                    .background(GlassStyles.Unknowm11),
                 contentAlignment = Alignment.Center
             ) {
                 if (!imageUrl.isNullOrBlank()) {
@@ -78,7 +78,7 @@ fun ProductCardItem(
                     Icon(
                         imageVector = Icons.Default.Image,
                         contentDescription = "IMAGEN",
-                        tint = Color(0xFF64748B),
+                        tint = GlassStyles.Unknowm10,
                         modifier = Modifier.size(30.dp)
                     )
                 }
@@ -106,7 +106,7 @@ fun ProductCardItem(
                         text = "x$quantity",
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 15.sp,
-                        color = Color(0xFFCBD5E1),
+                        color = GlassStyles.TextSecondary,
                         modifier = Modifier.padding(start = 8.dp)
                     )
                 }
@@ -115,7 +115,7 @@ fun ProductCardItem(
                     text = "TIENDA: ${location.uppercase()}",
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
-                    color = Color(0xFFCBD5E1),
+                    color = GlassStyles.TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -124,7 +124,7 @@ fun ProductCardItem(
                     text = "PRECIO: $price €",
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
-                    color = Color(0xFFCBD5E1),
+                    color = GlassStyles.TextSecondary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -153,7 +153,7 @@ fun ProductCardItem(
                                 text = bottomText,
                                 fontWeight = FontWeight.Normal,
                                 fontSize = 14.sp,
-                                color = Color(0xFFCBD5E1),
+                                color = GlassStyles.TextSecondary,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )

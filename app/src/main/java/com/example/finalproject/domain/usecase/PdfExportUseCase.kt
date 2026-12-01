@@ -14,7 +14,6 @@ import com.itextpdf.layout.properties.UnitValue
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.JsonPrimitive
 import javax.inject.Inject
 
 class PdfExportUseCase @Inject constructor(

@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun ActionButtons(
@@ -35,12 +36,6 @@ fun ActionButtons(
     isSubmitEnabled: Boolean = true,
 ) {
     val buttonShape = RoundedCornerShape(14.dp)
-    val submitGradient = Brush.horizontalGradient(
-        colors = listOf(
-            Color(0xFF3BF0E4),
-            Color(0xFF00A9A5)
-        )
-    )
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -54,7 +49,7 @@ fun ActionButtons(
             shape = buttonShape,
             border = BorderStroke(1.2.dp, Color.White.copy(alpha = 0.65f)),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = Color(0x80262F3F),
+                containerColor = GlassStyles.Unknowm7,
                 contentColor = Color.White
             ),
             contentPadding = PaddingValues(horizontal = 8.dp)
@@ -84,7 +79,7 @@ fun ActionButtons(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
-                        brush = submitGradient,
+                        brush = GlassStyles.PrimaryButtonGradient,
                         shape = buttonShape,
                         alpha = if (isSubmitEnabled) 1f else 0.45f
                     ),
@@ -94,7 +89,7 @@ fun ActionButtons(
                     text = submitText.uppercase(),
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp,
-                    color = Color(0xFF0B1922),
+                    color = GlassStyles.DarkText,
                     maxLines = 1
                 )
             }

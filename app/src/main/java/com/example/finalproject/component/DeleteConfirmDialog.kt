@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.finalproject.R
+import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
 fun DeleteConfirmDialog(
@@ -29,7 +30,7 @@ fun DeleteConfirmDialog(
             Text(
                 text = description,
                 fontSize = 14.sp,
-                color = Color(0xFFCBD5E1)
+                color = GlassStyles.TextSecondary
             )
         }
 

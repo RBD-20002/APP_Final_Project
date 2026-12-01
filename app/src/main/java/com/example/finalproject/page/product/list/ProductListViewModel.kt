@@ -17,7 +17,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.serialization.json.JsonPrimitive
 import javax.inject.Inject
 import com.example.finalproject.data.local.datastore.SessionDataStore
-import kotlinx.serialization.json.JsonElement
 
 @HiltViewModel
 class ProductListViewModel @Inject constructor(
