@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxSize()
                         .paint(
-                            painter = painterResource(id = R.drawable.fondo_4),
+                            painter = painterResource(id = R.drawable.fondo),
                             contentScale = ContentScale.Crop
                         ),
                     color = Color.Transparent
