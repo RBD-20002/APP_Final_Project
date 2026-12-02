@@ -64,7 +64,7 @@ fun CreateCategoryDialog(
 
     GlassDialog(
         onDismissRequest = onDismissRequest,
-        title = stringResource(id = R.string.category_dialog_name_title),
+        title = stringResource(id = R.string.category_dialog_title),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = modifier
     ) {
@@ -104,7 +104,7 @@ fun CreateCategoryDialog(
         CustomInputField(
             value = categoryName,
             onValueChange = { categoryName = it },
-            placeholder = stringResource(R.string.category_dialog_name_title),
+            placeholder = stringResource(id = R.string.category_dialog_name_title),
             modifier = Modifier.fillMaxWidth()
         )
 

@@ -12,9 +12,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.finalproject.R
 import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
@@ -42,7 +44,7 @@ fun FileActionButtons(
             )
         ) {
             Text(
-                text = "IMPORTAR",
+                text = stringResource(id = R.string.btn_import).uppercase(),
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
                 letterSpacing = 0.5.sp
@@ -62,7 +64,7 @@ fun FileActionButtons(
             )
         ) {
             Text(
-                text = "EXPORTAR",
+                text = stringResource(id = R.string.btn_export).uppercase(),
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
                 letterSpacing = 0.5.sp

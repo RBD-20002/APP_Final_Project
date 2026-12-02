@@ -22,11 +22,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.example.finalproject.R
 import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
@@ -70,14 +72,14 @@ fun ProductCardItem(
                 if (!imageUrl.isNullOrBlank()) {
                     AsyncImage(
                         model = imageUrl,
-                        contentDescription = "IMAGEN DE PRODUCTO",
+                        contentDescription = stringResource(id = R.string.content_descrip_image),
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop
                     )
                 } else {
                     Icon(
                         imageVector = Icons.Default.Image,
-                        contentDescription = "IMAGEN",
+                        contentDescription = stringResource(id = R.string.content_descrip_image),
                         tint = GlassStyles.PlaceholderIconTint,
                         modifier = Modifier.size(30.dp)
                     )
@@ -103,7 +105,7 @@ fun ProductCardItem(
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     Text(
-                        text = "x$quantity",
+                        text = stringResource(id = R.string.card_quantity_format, quantity),
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 15.sp,
                         color = GlassStyles.TextSecondary,
@@ -112,7 +114,7 @@ fun ProductCardItem(
                 }
 
                 Text(
-                    text = "TIENDA: ${location.uppercase()}",
+                    text = stringResource(id = R.string.card_location_format, location.uppercase()),
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
                     color = GlassStyles.TextSecondary,
@@ -121,7 +123,7 @@ fun ProductCardItem(
                 )
 
                 Text(
-                    text = "PRECIO: $price €",
+                    text = stringResource(id = R.string.card_price_format, price.toString()),
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
                     color = GlassStyles.TextSecondary,
@@ -133,8 +135,15 @@ fun ProductCardItem(
                     status?.takeIf { it.isNotBlank() && it != "NONE" && it != "NINGUNO" }
                 val firstAttr = attributes.entries.firstOrNull()
                 val bottomText = when {
-                    validStatus != null -> "ESTADO: ${validStatus.uppercase()}"
-                    firstAttr != null -> "${firstAttr.key.uppercase()}: ${firstAttr.value.uppercase()}"
+                    validStatus != null -> stringResource(
+                        id = R.string.card_status_format,
+                        validStatus.uppercase()
+                    )
+                    firstAttr != null -> stringResource(
+                        id = R.string.card_attr_format,
+                        firstAttr.key.uppercase(),
+                        firstAttr.value.uppercase()
+                    )
                     else -> null
                 }
 

@@ -134,7 +134,7 @@ fun ProductFormScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Add,
-                            contentDescription = "AGREGAR ATRIBUTO",
+                            contentDescription = stringResource(id = R.string.attr_dialog_add_title),
                             tint = Color.White,
                             modifier = Modifier.size(28.dp)
                         )

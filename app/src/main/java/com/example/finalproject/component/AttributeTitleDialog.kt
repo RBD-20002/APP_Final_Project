@@ -47,7 +47,7 @@ fun AttributeTitleDialog(
             trailingIcon = {
                 Icon(
                     imageVector = Icons.Default.Edit,
-                    contentDescription = "Icono lápiz",
+                    contentDescription = stringResource(id = R.string.content_descrip_edit),
                     tint = GlassStyles.CyanAccent
                 )
             },

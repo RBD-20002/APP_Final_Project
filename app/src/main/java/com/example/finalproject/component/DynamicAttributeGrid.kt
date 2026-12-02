@@ -90,7 +90,7 @@ fun DynamicAttributeGrid(
                                 IconButton(onClick = { dateDialog.show() }) {
                                     Icon(
                                         imageVector = Icons.Default.DateRange,
-                                        contentDescription = "FECHA",
+                                        contentDescription = stringResource(id = R.string.content_descrip_date),
                                         tint = GlassStyles.CyanAccent
                                     )
                                 }

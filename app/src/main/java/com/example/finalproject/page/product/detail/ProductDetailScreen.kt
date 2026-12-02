@@ -175,7 +175,7 @@ fun ProductDetailScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.Edit,
-                                        contentDescription = "EDITAR PRODUCTO",
+                                        contentDescription = stringResource(id = R.string.content_descrip_edit_product),
                                         tint = Color.White
                                     )
                                 }

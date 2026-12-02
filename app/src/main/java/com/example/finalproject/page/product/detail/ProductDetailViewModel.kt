@@ -1,28 +1,32 @@
 package com.example.finalproject.page.product.detail
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.finalproject.R
+import com.example.finalproject.data.repository.product.ProductRepository
+import com.example.finalproject.model.Product
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.example.finalproject.data.repository.product.ProductRepository
-import com.example.finalproject.model.Product
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.serialization.json.JsonPrimitive
 import javax.inject.Inject
 
 @HiltViewModel
 class ProductDetailViewModel @Inject constructor(
-    private val productRepository: ProductRepository
-): ViewModel() {
+    private val productRepository: ProductRepository,
+    @ApplicationContext private val context: Context
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProductDetailUiState())
     val uiState: StateFlow<ProductDetailUiState> = _uiState.asStateFlow()
 
-    fun onEvent(event: ProductDetailUiEvent){
-        when(event){
+    fun onEvent(event: ProductDetailUiEvent) {
+        when (event) {
             is ProductDetailUiEvent.LoadProduct -> {
                 loadProduct(event.idProduct, event.idUser)
             }
@@ -65,14 +69,21 @@ class ProductDetailViewModel @Inject constructor(
                     _uiState.update { it.copy(isLoading = false, product = mappedProduct) }
                 } else {
                     _uiState.update {
-                        it.copy(isLoading = false, errorMessage = "El producto no se encontró en la lista.")
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = context.getString(R.string.detail_error_not_in_list)
+                        )
                     }
                 }
             }
 
             result.onFailure { e ->
                 _uiState.update {
-                    it.copy(isLoading = false, errorMessage = e.localizedMessage ?: "ERROR AL CARGAR PRODUCTO")
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = e.localizedMessage
+                            ?: context.getString(R.string.error_load_product)
+                    )
                 }
             }
         }
@@ -81,7 +92,9 @@ class ProductDetailViewModel @Inject constructor(
     private fun deleteProduct() {
         val currentProduct = _uiState.value.product
         if (currentProduct == null) {
-            _uiState.update { it.copy(errorMessage = "No hay producto para eliminar") }
+            _uiState.update {
+                it.copy(errorMessage = context.getString(R.string.error_no_product_to_delete))
+            }
             return
         }
 
@@ -94,7 +107,11 @@ class ProductDetailViewModel @Inject constructor(
             }
             result.onFailure { e ->
                 _uiState.update {
-                    it.copy(isLoading = false, errorMessage = e.localizedMessage ?: "ERROR AL ELIMINAR PRODUCTO")
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = e.localizedMessage
+                            ?: context.getString(R.string.error_delete_product)
+                    )
                 }
             }
         }

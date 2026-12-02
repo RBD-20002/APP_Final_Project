@@ -14,7 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.finalproject.R
 import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
@@ -35,7 +37,7 @@ fun AddCard(
     ) {
         Icon(
             imageVector = Icons.Default.Add,
-            contentDescription = "AGREGAR",
+            contentDescription = stringResource(id = R.string.content_descrip_add),
             tint = GlassStyles.MintTint,
             modifier = Modifier.size(44.dp)
         )

@@ -1,19 +1,23 @@
 package com.example.finalproject.page.auth.register
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.finalproject.R
 import com.example.finalproject.data.repository.auth.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
-import javax.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
 class RegisterViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(RegisterUiState())
@@ -47,12 +51,16 @@ class RegisterViewModel @Inject constructor(
         val confirmPassword = state.confirmPassword
 
         if (name.isBlank() || email.isBlank() || password.isBlank() || confirmPassword.isBlank()) {
-            _uiState.update { it.copy(errorMessage = "Por favor, completa todos los campos.") }
+            _uiState.update {
+                it.copy(errorMessage = context.getString(R.string.error_fill_all_fields))
+            }
             return
         }
 
         if (password != confirmPassword) {
-            _uiState.update { it.copy(errorMessage = "Las contraseñas no coinciden.") }
+            _uiState.update {
+                it.copy(errorMessage = context.getString(R.string.error_passwords_not_match))
+            }
             return
         }
 
@@ -69,7 +77,8 @@ class RegisterViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = e.localizedMessage ?: "Error al registrar el usuario"
+                        errorMessage = e.localizedMessage
+                            ?: context.getString(R.string.error_register_user)
                     )
                 }
             }

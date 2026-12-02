@@ -1,19 +1,23 @@
 package com.example.finalproject.page.auth.login
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.finalproject.R
+import com.example.finalproject.data.repository.auth.AuthRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.example.finalproject.data.repository.auth.AuthRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val authRepository: AuthRepository,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
@@ -41,7 +45,7 @@ class LoginViewModel @Inject constructor(
         val remember = _uiState.value.rememberLogin
 
         if (email.isBlank() || password.isBlank()) {
-            _uiState.update { it.copy(errorMessage = "Por favor, completa todos los campos.") }
+            _uiState.update { it.copy(errorMessage = context.getString(R.string.error_fill_all_fields)) }
             return
         }
 
@@ -62,7 +66,7 @@ class LoginViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = e.localizedMessage ?: "Credenciales incorrectas o error de red"
+                        errorMessage = e.localizedMessage ?: context.getString(R.string.error_invalid_credentials_or_network)
                     )
                 }
             }

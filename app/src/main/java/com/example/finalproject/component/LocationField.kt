@@ -23,7 +23,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.finalproject.R
 import com.example.finalproject.ui.theme.GlassStyles
 
 @Composable
@@ -36,6 +38,7 @@ fun LocationField(
     readOnly: Boolean = true
 ) {
     val context = LocalContext.current
+    val mapNotFoundText = stringResource(id = R.string.error_map_not_found)
 
     Row(
         modifier = modifier.fillMaxWidth(),
@@ -55,9 +58,9 @@ fun LocationField(
         Box(
             modifier = Modifier
                 .size(56.dp)
-                .clip( RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(16.dp))
                 .background(GlassStyles.tealGradient)
-                .border(1.dp, GlassStyles.MintBorder,  RoundedCornerShape(16.dp))
+                .border(1.dp, GlassStyles.MintBorder, RoundedCornerShape(16.dp))
                 .clickable {
                     if (value.isNotBlank()) {
                         val uri = Uri.parse("geo:0,0?q=${Uri.encode(value)}")
@@ -67,7 +70,7 @@ fun LocationField(
                         } catch (e: ActivityNotFoundException) {
                             Toast.makeText(
                                 context,
-                                "App de mapas no encontrada",
+                                mapNotFoundText,
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
@@ -77,7 +80,7 @@ fun LocationField(
         ) {
             Icon(
                 imageVector = Icons.Default.Place,
-                contentDescription = "ICONO DE LOCALIZACION",
+                contentDescription = stringResource(id = R.string.content_descrip_location),
                 tint = Color.White,
                 modifier = Modifier.size(28.dp)
             )

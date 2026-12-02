@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -19,6 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.finalproject.R
 import com.example.finalproject.component.BottomBar
 import com.example.finalproject.component.MainScaffold
 import com.example.finalproject.model.BottomNavItem
@@ -61,15 +63,19 @@ fun AppNavHost(
 
     val showBottomBar = isCategory || isProductList || isProductDetail
 
+    val categoriesLabel = stringResource(id = R.string.btn_nav_categories)
+    val productsLabel = stringResource(id = R.string.btn_nav_products)
+    val logoutLabel = stringResource(id = R.string.btm_nav_logout)
+
     val bottomItems = when {
         isCategory -> listOf(
-            BottomNavItem("Categorías", Icons.Default.Category, "category"),
-            BottomNavItem("Logout", Icons.AutoMirrored.Filled.ExitToApp, "logout")
+            BottomNavItem(categoriesLabel, Icons.Default.Category, "category"),
+            BottomNavItem(logoutLabel, Icons.AutoMirrored.Filled.ExitToApp, "logout")
         )
         isProductList || isProductDetail -> listOf(
-            BottomNavItem("Categorías", Icons.Default.Category, "category"),
-            BottomNavItem("Productos", Icons.Default.ShoppingCart, "products"),
-            BottomNavItem("Logout", Icons.AutoMirrored.Filled.ExitToApp, "logout")
+            BottomNavItem(categoriesLabel, Icons.Default.Category, "category"),
+            BottomNavItem(productsLabel, Icons.Default.ShoppingCart, "products"),
+            BottomNavItem(logoutLabel, Icons.AutoMirrored.Filled.ExitToApp, "logout")
         )
         else -> emptyList()
     }

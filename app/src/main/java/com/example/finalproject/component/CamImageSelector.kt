@@ -27,9 +27,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
+import com.example.finalproject.R
 import com.example.finalproject.ui.theme.GlassStyles
 import java.io.File
 
@@ -76,14 +78,14 @@ fun CamImageSelector(
             if (selectImageUri != null) {
                 AsyncImage(
                     model = selectImageUri,
-                    contentDescription = "IMAGEN DE PRODUCTO",
+                    contentDescription = stringResource(id = R.string.content_descrip_image),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
             } else {
                 Icon(
                     imageVector = defaultCategoryIcon,
-                    contentDescription = "ICONO POR CATEGORIA",
+                    contentDescription = stringResource(id = R.string.content_descrip_category_icon),
                     tint = Color.White,
                     modifier = Modifier.size(56.dp)
                 )

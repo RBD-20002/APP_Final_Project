@@ -1,35 +1,39 @@
 package com.example.finalproject.page.product.list
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.finalproject.R
+import com.example.finalproject.data.local.datastore.SessionDataStore
 import com.example.finalproject.data.remote.dto.product.ProductUpdateDTO
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import com.example.finalproject.data.repository.product.ProductRepository
 import com.example.finalproject.domain.usecase.CsvImportUseCase
 import com.example.finalproject.domain.usecase.PdfExportUseCase
 import com.example.finalproject.model.Product
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonPrimitive
 import javax.inject.Inject
-import com.example.finalproject.data.local.datastore.SessionDataStore
 
 @HiltViewModel
 class ProductListViewModel @Inject constructor(
     private val productRepository: ProductRepository,
     private val pdfExportUseCase: PdfExportUseCase,
     private val csvImportUseCase: CsvImportUseCase,
-    private val sessionDataStore: SessionDataStore
-): ViewModel() {
+    private val sessionDataStore: SessionDataStore,
+    @ApplicationContext private val context: Context
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProductListUiState())
     val uiState: StateFlow<ProductListUiState> = _uiState.asStateFlow()
 
-    fun onEvent(event: ProductListUiEvent){
+    fun onEvent(event: ProductListUiEvent) {
         when (event) {
             is ProductListUiEvent.LoadProducts -> {
                 loadProductsByCategory(event.idUser, event.idCategory, event.catName)
@@ -57,10 +61,20 @@ class ProductListViewModel @Inject constructor(
         }
     }
 
-    private fun loadProductsByCategory(idUser: String, idCategory: String, catName: String, initialError: String? = null) {
+    private fun loadProductsByCategory(
+        idUser: String,
+        idCategory: String,
+        catName: String,
+        initialError: String? = null
+    ) {
         viewModelScope.launch {
             _uiState.update {
-                it.copy(isLoading = true, errorMessage = initialError, idCategory = idCategory, catName = catName)
+                it.copy(
+                    isLoading = true,
+                    errorMessage = initialError,
+                    idCategory = idCategory,
+                    catName = catName
+                )
             }
 
             val result = productRepository.getProductByUser()
@@ -97,7 +111,8 @@ class ProductListViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = e.localizedMessage ?: "ERROR AL CARGAR LOS PRODUCTOS DE LA CATEGORÍA"
+                        errorMessage = e.localizedMessage
+                            ?: context.getString(R.string.error_load_category_products)
                     )
                 }
             }
@@ -137,7 +152,7 @@ class ProductListViewModel @Inject constructor(
         updateSearchQuery(query)
     }
 
-    private fun updateProductQuantity(product: Product, newAmount: Int){
+    private fun updateProductQuantity(product: Product, newAmount: Int) {
         if (newAmount < 0 || product.proAmount == newAmount) return
 
         viewModelScope.launch {
@@ -179,7 +194,8 @@ class ProductListViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = e.localizedMessage ?: "Error al actualizar la cantidad"
+                        errorMessage = e.localizedMessage
+                            ?: context.getString(R.string.error_update_quantity)
                     )
                 }
             }
@@ -189,7 +205,9 @@ class ProductListViewModel @Inject constructor(
     private fun exportPdf(uri: Uri) {
         val currentProducts = _uiState.value.filteredProducts
         if (currentProducts.isEmpty()) {
-            _uiState.update { it.copy(errorMessage = "No hay productos para exportar") }
+            _uiState.update {
+                it.copy(errorMessage = context.getString(R.string.error_no_products_to_export))
+            }
             return
         }
 
@@ -203,7 +221,13 @@ class ProductListViewModel @Inject constructor(
 
             result.onFailure { e ->
                 _uiState.update {
-                    it.copy(isLoading = false, errorMessage = "Error al exportar PDF: ${e.message}")
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = context.getString(
+                            R.string.error_export_pdf_format,
+                            e.message ?: ""
+                        )
+                    )
                 }
             }
         }
@@ -216,7 +240,9 @@ class ProductListViewModel @Inject constructor(
         viewModelScope.launch {
             val idUser = sessionDataStore.getUserId()
             if (idUser.isNullOrBlank()) {
-                _uiState.update { it.copy(errorMessage = "Sesión no iniciada.") }
+                _uiState.update {
+                    it.copy(errorMessage = context.getString(R.string.error_session_not_started))
+                }
                 return@launch
             }
 
@@ -227,7 +253,10 @@ class ProductListViewModel @Inject constructor(
             parseResult.onSuccess { parsedProducts ->
                 if (parsedProducts.isEmpty()) {
                     _uiState.update {
-                        it.copy(isLoading = false, errorMessage = "El archivo CSV no contiene productos.")
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = context.getString(R.string.error_csv_empty)
+                        )
                     }
                     return@onSuccess
                 }
@@ -245,7 +274,11 @@ class ProductListViewModel @Inject constructor(
                 }
 
                 val errorMsg = if (failedCount > 0) {
-                    "Se importaron $createdCount de ${parsedProducts.size} productos."
+                    context.getString(
+                        R.string.error_csv_partial_import_format,
+                        createdCount,
+                        parsedProducts.size
+                    )
                 } else {
                     null
                 }
@@ -259,7 +292,11 @@ class ProductListViewModel @Inject constructor(
 
             parseResult.onFailure { e ->
                 _uiState.update {
-                    it.copy(isLoading = false, errorMessage = e.message ?: "Error al leer el archivo")
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = e.message
+                            ?: context.getString(R.string.error_read_file)
+                    )
                 }
             }
         }

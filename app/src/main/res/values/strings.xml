@@ -5,25 +5,39 @@
     <!--            GENERAL & COMPONENTES           -->
     <!-- ══════════════════════════════════════════ -->
 
-    <!--                  BOTTOM                   -->
+    <!--                  BUTTONS                  -->
     <string name="btn_cancel">CANCELAR</string>
     <string name="btn_save">GUARDAR</string>
     <string name="btn_create">CREAR</string>
     <string name="btn_delete">ELIMINAR</string>
+    <string name="btn_import">IMPORTAR</string>
+    <string name="btn_export">EXPORTAR</string>
     <string name="dropdown_select">SELECCIONAR</string>
 
     <!--                PLACEHOLDER                -->
     <string name="search_placeholder">Buscar....</string>
 
-    <!--             BOOTOM NAVIGATION             -->
+    <!--             BOTTOM NAVIGATION             -->
     <string name="btn_nav_categories">Categorías</string>
     <string name="btn_nav_products">Productos</string>
-    <string name="btm_nav_loguot">Salir</string>
+    <string name="btm_nav_logout">Salir</string>
 
-    <!--               MAPS & CAMERA               -->
-    <string name="erro_map_not_found">App de mapas no econtrada</string>
+    <!--           CONTENT DESCRIPTIONS            -->
+    <string name="content_descrip_add">AGREGAR</string>
+    <string name="content_descrip_edit">EDITAR</string>
+    <string name="content_descrip_edit_product">EDITAR PRODUCTO</string>
     <string name="content_descrip_image">IMAGEN</string>
-    <string name="content_descrip_camera">CAMARA</string>
+    <string name="content_descrip_category_icon">ICONO POR CATEGORÍA</string>
+    <string name="content_descrip_camera">CÁMARA</string>
+    <string name="content_descrip_date">FECHA</string>
+    <string name="content_descrip_location">UBICACIÓN</string>
+    <string name="content_descrip_clear">LIMPIAR</string>
+    <string name="content_descrip_search">BUSCAR</string>
+    <string name="content_descrip_show_password">MOSTRAR CONTRASEÑA</string>
+    <string name="content_descrip_hide_password">OCULTAR CONTRASEÑA</string>
+
+    <!--               MAPS & ERRORS               -->
+    <string name="error_map_not_found">App de mapas no encontrada</string>
 
     <!--                  DIALOGS                  -->
     <string name="dialog_delete_title">¿ELIMINAR PRODUCTO?</string>
@@ -31,9 +45,9 @@
 
     <!--         DYNAMIC ATTRIBUTES DIALOG         -->
     <string name="attr_dialog_new_title">NUEVO ATRIBUTO</string>
-    <string name="attr_dialog_new_desc">Ingrese el titulo del nuevo atributo</string>
+    <string name="attr_dialog_new_desc">Ingrese el título del nuevo atributo</string>
     <string name="attr_dialog_placeholder_ej">Ej: Marca, Material.....</string>
-    <string name="attr_dialog_add_tittle">AGREGAR ATRIBUTO</string>
+    <string name="attr_dialog_add_title">AGREGAR ATRIBUTO</string>
     <string name="attr_dialog_select_type">Selecciona el tipo del nuevo atributo</string>
 
     <!--              ATTRIBUTE TYPES              -->
@@ -50,18 +64,17 @@
     <!-- ══════════════════════════════════════════ -->
     <!--                    LOGIN                   -->
     <!-- ══════════════════════════════════════════ -->
-    <string name="login_title">INICIAR SESION</string>
-
     <string name="login_email_label">CORREO</string>
     <string name="login_email_placeholder">ejemplo@correo.com</string>
 
-    <string name="login_password_label">CONTRASEÑA</string>
-    <string name="login_password_placeholder">***************</string>
+    <string name="login_title">INICIAR SESIÓN</string>
+    <string name="login_remember_me">RECORDAR INICIO DE SESIÓN</string>
+    <string name="login_btn_enter">INICIAR</string>
 
-    <string name="login_remember_me">RECORDAR INICIO DE SESION</string>
+    <string name="login_password_label">CONTRASEÑA</string>
+    <string name="login_password_placeholder">••••••••••••••</string>
 
     <string name="login_btn_register">CREAR CUENTA</string>
-    <string name="login_btn_enter">INGRESAR</string>
 
     <string name="login_error_empty">Por favor, completa todos los campos</string>
     <string name="login_error_credentials">Correo o contraseña incorrectos</string>
@@ -71,15 +84,15 @@
     <!--                  REGISTER                  -->
     <!-- ══════════════════════════════════════════ -->
     <string name="register_title">CREAR CUENTA</string>
-    
+
     <string name="register_name_label">NOMBRE</string>
     <string name="register_name_placeholder">Ej: Erick Cartman</string>
-    
-    <string name="register_email_label">CORREO ELECTRONICO</string>
+
+    <string name="register_email_label">CORREO ELECTRÓNICO</string>
     <string name="register_email_placeholder">ejemplo@correo.com</string>
 
     <string name="register_password_label">CONTRASEÑA</string>
-    <string name="register_password_placeholder">***************</string>
+    <string name="register_password_placeholder">••••••••••••••</string>
     <string name="register_confirm_label">CONFIRMAR CONTRASEÑA</string>
 
     <string name="register_btn_back">VOLVER</string>
@@ -93,13 +106,8 @@
     <!--                  CATEGORY                  -->
     <!-- ══════════════════════════════════════════ -->
     <string name="category_search_placeholder">Buscar categoría......</string>
-
-    <string name="category_dialog_title">NUEVA CATEGORIA</string>
-
-    <string name="category_dialog_name_title">NOMBRE DE LA CATEGORIA</string>
-
-    <string name="category_dialog_btn_cancel">CANCELAR</string>
-    <string name="category_dialog_btn_create">CREAR</string>
+    <string name="category_dialog_title">NUEVA CATEGORÍA</string>
+    <string name="category_dialog_name_title">NOMBRE DE LA CATEGORÍA</string>
 
     <string name="category_error_load">Error al cargar categorías</string>
     <string name="category_error_create">Error al crear la categoría</string>
@@ -110,31 +118,31 @@
     <!-- ══════════════════════════════════════════ -->
     <string name="list_search_in_category">BUSCAR EN %1$s</string>
     <string name="list_search_all">BUSCAR PRODUCTOS</string>
-
     <string name="list_empty_state">No hay productos en esta categoría</string>
-    <string name="list_error_load">ERROR AL CARGAR PRODUCTOS DE LA CATEGORIA</string>
+    <string name="list_error_load">ERROR AL CARGAR PRODUCTOS DE LA CATEGORÍA</string>
+    <string name="export_pdf_default_filename">Listado_Producto.pdf</string>
 
     <!--              PRODUCT CARD ITEM             -->
     <string name="card_quantity_format">x%1$d</string>
-    <string name="card_location_format">LUGAR: %1$s</string>
+    <string name="card_location_format">TIENDA: %1$s</string>
+    <string name="card_price_format">PRECIO: %1$s €</string>
+    <string name="card_status_format">ESTADO: %1$s</string>
+    <string name="card_attr_format">%1$s: %2$s</string>
 
 
     <!-- ══════════════════════════════════════════ -->
     <!--               PRODUCT DETAIL               -->
     <!-- ══════════════════════════════════════════ -->
-    <string name="detail_search_placeholder">Buscar......</string>
-
     <string name="detail_not_found">Producto no encontrado</string>
     <string name="detail_error_not_in_list">El producto no se encontró en la lista</string>
     <string name="detail_error_load">ERROR AL CARGAR PRODUCTO</string>
     <string name="detail_error_empty_delete">No hay producto para eliminar</string>
     <string name="detail_error_delete">ERROR AL ELIMINAR PRODUCTO</string>
-
     <string name="detail_delete_confirm_desc">¿Seguro que deseas eliminar %1$s?</string>
 
 
     <!-- ══════════════════════════════════════════ -->
-    <!--               PRODUCT DETAIL               -->
+    <!--                PRODUCT FORM                -->
     <!-- ══════════════════════════════════════════ -->
     <string name="form_name_label">PRODUCTO</string>
     <string name="form_name_placeholder">INTRODUCE PRODUCTO...........</string>
@@ -153,10 +161,50 @@
     <string name="form_attr_date_placeholder">SELECCIONA FECHA</string>
 
     <!--                   ERRORS                   -->
-    <string name="form_erro_attr_limit">Solo puedes añadir un atribuo de tipo %1$s</string>
+    <string name="form_error_attr_limit">Solo puedes añadir un atributo de tipo %1$s</string>
     <string name="form_error_missing_ids">Error: Faltan los datos de categoría o usuario.</string>
     <string name="form_error_missing_fields">Completa nombre, cantidad, precio y mercado con valores válidos.</string>
     <string name="form_error_update">Error al actualizar el producto</string>
     <string name="form_error_create">Error al crear el producto</string>
     <string name="form_error_load">Error al cargar el producto</string>
+    <string name="error_fill_all_fields">Por favor, completa todos los campos</string>
+    <string name="error_invalid_credentials_or_network">Credenciales incorrectas o error de red</string>
+    <string name="error_passwords_not_match">Las contraseñas no coinciden</string>
+    <string name="error_register_user">Error al registrar el usuario</string>
+    <string name="error_load_categories">Error al cargar categorías</string>
+    <string name="error_create_category">Error al crear la categoría</string>
+    <string name="error_load_product">Error al cargar producto</string>
+    <string name="error_no_product_to_delete">No hay producto para eliminar</string>
+    <string name="error_delete_product">Error al eliminar producto</string>
+    <string name="error_product_not_found">Producto no encontrado</string>
+    <string name="error_duplicate_attribute_type">Solo puedes añadir un atributo de este tipo</string>
+    <string name="error_missing_category_or_user">Error: Faltan los datos de categoría o usuario</string>
+    <string name="error_invalid_product_fields">Completa nombre, cantidad, precio y mercado con valores válidos</string>
+    <string name="error_update_product">Error al actualizar el producto</string>
+    <string name="error_create_product">Error al crear el producto</string>
+    <string name="error_load_category_products">Error al cargar los productos de la categoría</string>
+    <string name="error_update_quantity">Error al actualizar la cantidad</string>
+    <string name="error_no_products_to_export">No hay productos para exportar</string>
+    <string name="error_export_pdf_format">Error al exportar PDF: %1$s</string>
+    <string name="error_session_not_started">Sesión no iniciada.</string>
+    <string name="error_csv_empty">El archivo CSV no contiene productos</string>
+    <string name="error_csv_partial_import_format">Se importaron %1$d de %2$d productos</string>
+    <string name="error_read_file">Error al leer el archivo</string>
+    <string name="error_csv_open_file">No se pudo abrir el archivo seleccionado</string>
+    <string name="error_csv_missing_columns">Error en la fila %1$d: Faltan columnas. Se esperaban al menos 4</string>
+    <string name="error_csv_empty_name">Error en la fila %1$d: El nombre está vacío</string>
+    <string name="error_csv_invalid_amount">Error en la fila %1$d: La cantidad no es válida</string>
+    <string name="error_csv_invalid_price">Error en la fila %1$d: El precio no es válido</string>
+    <string name="error_csv_empty_market">Error en la fila %1$d: La tienda está vacía</string>
+    <string name="error_pdf_open_stream">No se pudo abrir el flujo de escritura del archivo.</string>
+    <string name="pdf_report_title">Reporte de productos</string>
+    <string name="pdf_header_name">Nombre</string>
+    <string name="pdf_header_quantity">Cant.</string>
+    <string name="pdf_header_price">Precio</string>
+    <string name="pdf_header_market">Tienda</string>
+    <string name="pdf_header_details">Detalles</string>
+    <string name="pdf_price_format">%1$s €</string>
+    <string name="pdf_status_line_format">Estado: %1$s</string>
+    <string name="pdf_attribute_line_format">%1$s: %2$s</string>
+    <string name="pdf_empty_placeholder">-</string>
 </resources>

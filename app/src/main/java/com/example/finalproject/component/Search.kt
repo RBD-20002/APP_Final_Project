@@ -109,7 +109,7 @@ fun Search(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "LIMPIAR",
+                                contentDescription = stringResource(id = R.string.content_descrip_clear),
                                 tint = GlassStyles.TextMuted
                             )
                         }
@@ -124,7 +124,7 @@ fun Search(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "BUSCAR",
+                            contentDescription = stringResource(id = R.string.content_descrip_search),
                             tint = GlassStyles.TextSecondary
                         )
                     }

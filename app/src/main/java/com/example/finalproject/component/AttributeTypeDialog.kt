@@ -45,7 +45,7 @@ fun AttributeTypeDialog(
 ) {
     GlassDialog(
         onDismissRequest = onDismissRequest,
-        title = stringResource(id = R.string.attr_dialog_add_tittle),
+        title = stringResource(id = R.string.attr_dialog_add_title),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
     ) {

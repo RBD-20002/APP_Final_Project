@@ -1,21 +1,25 @@
 package com.example.finalproject.page.category
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.finalproject.R
+import com.example.finalproject.data.repository.category.CategoryRepository
+import com.example.finalproject.model.Category
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.example.finalproject.data.repository.category.CategoryRepository
-import com.example.finalproject.model.Category
-import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
 class CategoryViewModel @Inject constructor(
-    private val categoryRepository: CategoryRepository
-): ViewModel() {
+    private val categoryRepository: CategoryRepository,
+    @ApplicationContext private val context: Context
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CategoryUiState())
     val uiState: StateFlow<CategoryUiState> = _uiState.asStateFlow()
@@ -73,7 +77,8 @@ class CategoryViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = e.localizedMessage ?: "Error al cargar categorías"
+                        errorMessage = e.localizedMessage
+                            ?: context.getString(R.string.error_load_categories)
                     )
                 }
             }
@@ -114,7 +119,8 @@ class CategoryViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = e.localizedMessage ?: "Error al crear la categoría"
+                        errorMessage = e.localizedMessage
+                            ?: context.getString(R.string.error_create_category)
                     )
                 }
             }

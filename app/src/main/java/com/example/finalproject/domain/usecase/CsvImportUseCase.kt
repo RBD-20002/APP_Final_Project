@@ -2,6 +2,7 @@ package com.example.finalproject.domain.usecase
 
 import android.content.Context
 import android.net.Uri
+import com.example.finalproject.R
 import com.example.finalproject.data.remote.dto.product.ProductCreateDTO
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -14,10 +15,14 @@ import javax.inject.Inject
 class CsvImportUseCase @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
-    suspend operator fun invoke(uri: Uri, idCategory: String, idUser: String): Result<List<ProductCreateDTO>> = withContext(Dispatchers.IO) {
+    suspend operator fun invoke(
+        uri: Uri,
+        idCategory: String,
+        idUser: String
+    ): Result<List<ProductCreateDTO>> = withContext(Dispatchers.IO) {
         try {
             val inputStream = context.contentResolver.openInputStream(uri)
-                ?: throw Exception("No se pudo abrir el archivo seleccionado.")
+                ?: throw Exception(context.getString(R.string.error_csv_open_file))
 
             val productsToCreate = mutableListOf<ProductCreateDTO>()
             val reader = BufferedReader(InputStreamReader(inputStream))
@@ -27,7 +32,10 @@ class CsvImportUseCase @Inject constructor(
                 lines.forEach { line ->
                     lineNumber++
 
-                    if (lineNumber == 1 && (line.contains("NOMBRE", ignoreCase = true) || line.contains("NAME", ignoreCase = true))) {
+                    if (
+                        lineNumber == 1 &&
+                        (line.contains("NOMBRE", ignoreCase = true) || line.contains("NAME", ignoreCase = true))
+                    ) {
                         return@forEach
                     }
 
@@ -37,21 +45,25 @@ class CsvImportUseCase @Inject constructor(
                     val tokens = line.split(separator)
 
                     if (tokens.size < 4) {
-                        throw Exception("Error en la fila $lineNumber: Faltan columnas. Se esperaban al menos 4.")
+                        throw Exception(context.getString(R.string.error_csv_missing_columns, lineNumber))
                     }
 
                     val name = tokens[0].trim()
-                    if (name.isBlank()) throw Exception("Error en la fila $lineNumber: El nombre está vacío.")
+                    if (name.isBlank()) {
+                        throw Exception(context.getString(R.string.error_csv_empty_name, lineNumber))
+                    }
 
                     val amount = tokens[1].trim().toIntOrNull()
-                        ?: throw Exception("Error en la fila $lineNumber: La cantidad no es válida.")
+                        ?: throw Exception(context.getString(R.string.error_csv_invalid_amount, lineNumber))
 
                     val priceStr = tokens[2].trim().replace(",", ".")
                     val price = priceStr.toDoubleOrNull()
-                        ?: throw Exception("Error en la fila $lineNumber: El precio no es válido.")
+                        ?: throw Exception(context.getString(R.string.error_csv_invalid_price, lineNumber))
 
                     val market = tokens[3].trim()
-                    if (market.isBlank()) throw Exception("Error en la fila $lineNumber: La tienda está vacía.")
+                    if (market.isBlank()) {
+                        throw Exception(context.getString(R.string.error_csv_empty_market, lineNumber))
+                    }
 
                     val status = if (tokens.size > 4 && tokens[4].isNotBlank()) {
                         when (tokens[4].trim().uppercase()) {
@@ -95,7 +107,6 @@ class CsvImportUseCase @Inject constructor(
             }
 
             Result.success(productsToCreate)
-
         } catch (e: Exception) {
             Result.failure(e)
         }

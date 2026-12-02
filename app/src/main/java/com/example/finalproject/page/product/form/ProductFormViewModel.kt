@@ -1,7 +1,9 @@
 package com.example.finalproject.page.product.form
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.finalproject.R
 import com.example.finalproject.component.AttributeType
 import com.example.finalproject.data.local.datastore.SessionDataStore
 import com.example.finalproject.data.remote.dto.product.ProductCreateDTO
@@ -9,6 +11,7 @@ import com.example.finalproject.data.remote.dto.product.ProductUpdateDTO
 import com.example.finalproject.data.repository.product.ProductRepository
 import com.example.finalproject.model.DynamicAttributeItem
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -20,7 +23,8 @@ import javax.inject.Inject
 @HiltViewModel
 class ProductFormViewModel @Inject constructor(
     private val productRepository: ProductRepository,
-    private val sessionDataStore: SessionDataStore
+    private val sessionDataStore: SessionDataStore,
+    @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProductFormUiState())
@@ -81,7 +85,7 @@ class ProductFormViewModel @Inject constructor(
                                 _uiState.update {
                                     it.copy(
                                         isLoading = false,
-                                        errorMessage = "Producto no encontrado"
+                                        errorMessage = context.getString(R.string.error_product_not_found)
                                     )
                                 }
                             }
@@ -90,7 +94,8 @@ class ProductFormViewModel @Inject constructor(
                             _uiState.update {
                                 it.copy(
                                     isLoading = false,
-                                    errorMessage = e.localizedMessage ?: "Error al cargar el producto"
+                                    errorMessage = e.localizedMessage
+                                        ?: context.getString(R.string.error_load_product)
                                 )
                             }
                         }
@@ -129,7 +134,7 @@ class ProductFormViewModel @Inject constructor(
                 if ((event.type == AttributeType.DATE || event.type == AttributeType.STATUS) && current.any { it.type == event.type }) {
                     _uiState.update {
                         it.copy(
-                            errorMessage = "Solo puedes añadir un atributo de este tipo.",
+                            errorMessage = context.getString(R.string.error_duplicate_attribute_type),
                             isTitleDialogOpen = false,
                             isAttributeDialogOpen = false,
                             selectedAttributeTypeForDialog = null
@@ -203,14 +208,14 @@ class ProductFormViewModel @Inject constructor(
 
         if (state.idCategory.isBlank() || state.idUser.isBlank()) {
             _uiState.update {
-                it.copy(errorMessage = "Error: Faltan los datos de categoría o usuario.")
+                it.copy(errorMessage = context.getString(R.string.error_missing_category_or_user))
             }
             return
         }
 
         if (name.isBlank() || amount == null || price == null || marketName.isBlank()) {
             _uiState.update {
-                it.copy(errorMessage = "Completa nombre, cantidad, precio y mercado con valores válidos.")
+                it.copy(errorMessage = context.getString(R.string.error_invalid_product_fields))
             }
             return
         }
@@ -246,7 +251,11 @@ class ProductFormViewModel @Inject constructor(
                 }
                 result.onFailure { e ->
                     _uiState.update {
-                        it.copy(isLoading = false, errorMessage = e.localizedMessage ?: "Error al actualizar el producto")
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = e.localizedMessage
+                                ?: context.getString(R.string.error_update_product)
+                        )
                     }
                 }
             } else {
@@ -269,7 +278,11 @@ class ProductFormViewModel @Inject constructor(
                 }
                 result.onFailure { e ->
                     _uiState.update {
-                        it.copy(isLoading = false, errorMessage = e.localizedMessage ?: "Error al crear el producto")
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = e.localizedMessage
+                                ?: context.getString(R.string.error_create_product)
+                        )
                     }
                 }
             }
