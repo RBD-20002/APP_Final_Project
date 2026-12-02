@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/Banner.jpg" width="100%" alt="StockBox Banner" />
+</p>
+
 <h1 align="center">StockBox 📦✨</h1>
 <p align="center">
   Aplicación Nativa de Gestión de Inventarios y Almacenes Personales con UI Glassmorphism
@@ -11,19 +15,19 @@
 
 ## 📱 Descripción General
 
-**StockBox** (`com.example.finalproject`) es una aplicación móvil nativa para Android desarrollada en **Kotlin** y **Jetpack Compose** orientada a la organización de inventarios por categorías, control de stock en tiempo real, gestión de atributos dinámicos por producto e importación/exportación de datos en CSV y PDF[cite: 23, 24, 27, 30].
+**StockBox** (`com.example.finalproject`) es una aplicación móvil nativa para Android desarrollada en **Kotlin** y **Jetpack Compose** orientada a la organización de inventarios por categorías, control de stock en tiempo real, gestión de atributos dinámicos por producto e importación/exportación de datos en CSV y PDF.
 
-La interfaz está construida sobre un sistema de diseño personalizado estilo **Glassmorphism** (`GlassStyles`), con tarjetas translúcidas, degradados cian/esmeralda sobre fondo técnico isométrico y componentes modulares reutilizables, conectada a una API REST propia mediante autenticación JWT sin estado (*stateless*)[cite: 25, 28, 35, 39].
+La interfaz está construida sobre un sistema de diseño personalizado estilo **Glassmorphism** (`GlassStyles`), con tarjetas translúcidas, degradados cian/esmeralda sobre fondo técnico isométrico y componentes modulares reutilizables, conectada a una API REST propia mediante autenticación JWT sin estado (*stateless*).
 
 ---
 
 ## 🎯 Objetivos Técnicos del Proyecto
 
-- Aplicar arquitectura **MVVM con Flujo Unidireccional de Datos (UDF)** mediante contratos explícitos de `UiState` y `UiEvent` en cada pantalla[cite: 23].
-- Implementar navegación tipada y segura en tiempo de compilación con **Navigation Compose + Kotlin Serialization** (`NavRoute`)[cite: 26].
-- Gestionar autenticación con **JWT + DataStore Preferences** (`SessionDataStore`), inyección automática de tokens (`AuthInterceptor`) y redirección reactiva según el estado de sesión (`SessionNavEffect`)[cite: 26, 28].
-- Soportar **atributos dinámicos** por producto (`Map<String, JsonElement>`) adaptados a cada necesidad (texto libre, fechas con `DatePickerDialog` y estados predefinidos)[cite: 23, 28, 29].
-- Integrar **importación masiva desde CSV** y **exportación de reportes tabulares a PDF** mediante el Storage Access Framework (`ActivityResultContracts`)[cite: 23, 27].
+- Aplicar arquitectura **MVVM con Flujo Unidireccional de Datos (UDF)** mediante contratos explícitos de `UiState` y `UiEvent` en cada pantalla.
+- Implementar navegación tipada y segura en tiempo de compilación con **Navigation Compose + Kotlin Serialization** (`NavRoute`).
+- Gestionar autenticación con **JWT + DataStore Preferences** (`SessionDataStore`), inyección automática de tokens (`AuthInterceptor`) y redirección reactiva según el estado de sesión (`SessionNavEffect`).
+- Soportar **atributos dinámicos** por producto (`Map<String, JsonElement>`) adaptados a cada necesidad (texto libre, fechas con `DatePickerDialog` y estados predefinidos).
+- Integrar **importación masiva desde CSV** y **exportación de reportes tabulares a PDF** mediante el Storage Access Framework (`ActivityResultContracts`).
 
 ---
 
@@ -31,33 +35,33 @@ La interfaz está construida sobre un sistema de diseño personalizado estilo **
 
 ### 🔐 Autenticación
 
-| Inicio de Sesión (`1.jpg`) | Registro de Usuario (`2.jpg`) |
+| Inicio de Sesión (`LoginScreen`) | Registro de Usuario (`RegisterScreen`) |
 | :---: | :---: |
-| <img src="docs/images/1.jpg" width="280" alt="Iniciar Sesión" /> | <img src="docs/images/2.jpg" width="280" alt="Crear Cuenta" /> |
+| <img src="docs/images/LoginScreen.png" width="280" alt="Iniciar Sesión" /> | <img src="docs/images/RegisterScreen.png" width="280" alt="Crear Cuenta" /> |
 
 ---
 
 ### 🗂️ Categorías
 
-| Pantalla de Categorías (`3.jpg`) | Nueva Categoría - Modal (`4.jpg`) |
+| Pantalla de Categorías (`CategoryScreen`) | Nueva Categoría - Modal (`CreateCategoryDialog`) |
 | :---: | :---: |
-| <img src="docs/images/3.jpg" width="280" alt="Pantalla de Categorías" /> | <img src="docs/images/4.jpg" width="280" alt="Crear Nueva Categoría" /> |
+| <img src="docs/images/CategoryScreen.png" width="280" alt="Pantalla de Categorías" /> | <img src="docs/images/CreateCategoryDialog.png" width="280" alt="Crear Nueva Categoría" /> |
 
 ---
 
 ### 📦 Listado y Creación de Productos
 
-| Categoría Vacía (`5.jpg`) | Nuevo Producto (`6.jpg`) | Listado con Stock Rápido (`7.jpg`) |
+| Categoría Vacía (`ProductListScreen`) | Nuevo Producto (`ProductFormScreen`) | Listado con Stock Rápido (`ProductCardItem`) |
 | :---: | :---: | :---: |
-| <img src="docs/images/5.jpg" width="250" alt="Listado Vacío de Productos" /> | <img src="docs/images/6.jpg" width="250" alt="Formulario Crear Producto" /> | <img src="docs/images/7.jpg" width="250" alt="Listado de Productos con Contador" /> |
+| <img src="docs/images/ProductListScreen.png" width="250" alt="Listado Vacío de Productos" /> | <img src="docs/images/ProductFormScreen.png" width="250" alt="Formulario Crear Producto" /> | <img src="docs/images/ProductCardItem.png" width="250" alt="Listado de Productos con Contador" /> |
 
 ---
 
 ### 🧩 Atributos Dinámicos y Detalle / Eliminación
 
-| Agregar Atributo Dinámico (`8.jpg`) | Detalle y Confirmación de Borrado (`9.jpg`) |
+| Agregar Atributo Dinámico (`AttributeTypeDialog`) | Detalle y Confirmación de Borrado (`ProductDetailScreen`) |
 | :---: | :---: |
-| <img src="docs/images/8.jpg" width="280" alt="Modal Agregar Atributo Dinámico" /> | <img src="docs/images/9.jpg" width="280" alt="Detalle de Producto y Confirmación de Eliminación" /> |
+| <img src="docs/images/AttributeTypeDialog.png" width="280" alt="Modal Agregar Atributo Dinámico" /> | <img src="docs/images/ProductDetailScreen.png" width="280" alt="Detalle de Producto y Confirmación de Eliminación" /> |
 
 ---
 
@@ -80,9 +84,9 @@ ViewModel (@HiltViewModel + StateFlow<UiState>)
 
 ### Principios Clave
 
-- **Estado Reactivo e Inmutable:** Cada pantalla expone un único `StateFlow<*UiState>` recolectado con `collectAsStateWithLifecycle()` y recibe eventos sellados (`sealed interface *UiEvent`)[cite: 23, 26].
-- **Gestión Centralizada de Sesión:** `SessionViewModel` observa `authRepository.currentSession` y `SessionNavEffect` redirige automáticamente entre el grafo público (`Login` / `Register`) y el grafo autenticado (`Category` / `ProductList` / `ProductDetail` / `ProductForm`)[cite: 26].
-- **Seguridad en Red:** `AuthInterceptor` adjunta automáticamente la cabecera `Authorization: Bearer <token>` a todas las peticiones salientes, y `safeApiCall` / `safeUnitApiCall` encapsulan respuestas y errores HTTP/IO en `Result<T>`[cite: 28].
+- **Estado Reactivo e Inmutable:** Cada pantalla expone un único `StateFlow<*UiState>` recolectado con `collectAsStateWithLifecycle()` y recibe eventos sellados (`sealed interface *UiEvent`).
+- **Gestión Centralizada de Sesión:** `SessionViewModel` observa `authRepository.currentSession` y `SessionNavEffect` redirige automáticamente entre el grafo público (`Login` / `Register`) y el grafo autenticado (`Category` / `ProductList` / `ProductDetail` / `ProductForm`).
+- **Seguridad en Red:** `AuthInterceptor` adjunta automáticamente la cabecera `Authorization: Bearer <token>` a todas las peticiones salientes, y `safeApiCall` / `safeUnitApiCall` encapsulan respuestas y errores HTTP/IO en `Result<T>`.
 
 ---
 
@@ -149,25 +153,25 @@ com.example.finalproject
 ## 🚀 Funcionalidades Principales
 
 ### 🔐 Autenticación y Sesión Persistente
-- Inicio de sesión (`LoginScreen`) y registro de cuentas (`RegisterScreen`) con validación local de campos y coincidencia de contraseñas[cite: 23].
-- Opción **"Recordar inicio de sesión"**: guarda el token y los datos del usuario en disco con `DataStore Preferences` o los mantiene únicamente en memoria durante la sesión activa (`SessionDataStore`)[cite: 23, 28].
+- Inicio de sesión (`LoginScreen`) y registro de cuentas (`RegisterScreen`) con validación local de campos y coincidencia de contraseñas.
+- Opción **"Recordar inicio de sesión"**: guarda el token y los datos del usuario en disco con `DataStore Preferences` o los mantiene únicamente en memoria durante la sesión activa (`SessionDataStore`).
 
 ### 🗂️ Gestión de Categorías
-- Visualización en cuadrícula (`CategoryGrid`) con iconos personalizados por tipo (`Clothing`, `Food`, `Tools`, `Electronics`, `Health`, `General`)[cite: 23, 29].
-- Creación de categorías mediante diálogo modal (`CreateCategoryDialog`) y filtrado instantáneo con barra de búsqueda y sugerencias[cite: 23].
+- Visualización en cuadrícula (`CategoryGrid`) con iconos personalizados por tipo (`Clothing`, `Food`, `Tools`, `Electronics`, `Health`, `General`).
+- Creación de categorías mediante diálogo modal (`CreateCategoryDialog`) y filtrado instantáneo con barra de búsqueda y sugerencias.
 
 ### 📦 Inventario de Productos y Atributos Dinámicos
-- **CRUD Completo:** Listado por categoría, vista de detalle en modo lectura, creación y edición de productos[cite: 23, 26].
-- **Control Rápido de Stock:** Botones `+` y `-` directamente en cada tarjeta (`ProductCardItem`) para actualizar cantidades contra la API con un toque[cite: 23, 29].
-- **Atributos Dinámicos (`DynamicAttributeGrid`):** Permite añadir campos personalizados a cada producto en tres modalidades[cite: 23, 29]:
-  - `TEXT`: Campos personalizados definidos por el usuario (ej. *Talla*, *Marca*, *Material*)[cite: 29, 30, 33].
-  - `DATE`: Selector de fecha nativo (`DatePickerDialog`) formateado en `dd/MM/yyyy`[cite: 29].
-  - `STATUS`: Selector desplegable (`NINGUNO`, `GUARDADO`, `PRESTADO`)[cite: 29, 30].
-- **Cámara, Galería y Geolocalización:** Captura de fotos con cámara mediante `FileProvider` o selección desde galería (`CamImageSelector`) con carga asíncrona vía **Coil**, además de apertura directa de la tienda en Google Maps (`geo:0,0?q=...`) desde `LocationField`[cite: 29].
+- **CRUD Completo:** Listado por categoría, vista de detalle en modo lectura, creación y edición de productos.
+- **Control Rápido de Stock:** Botones `+` y `-` directamente en cada tarjeta (`ProductCardItem`) para actualizar cantidades contra la API con un toque.
+- **Atributos Dinámicos (`DynamicAttributeGrid`):** Permite añadir campos personalizados a cada producto en tres modalidades:
+  - `TEXT`: Campos personalizados definidos por el usuario (ej. *Talla*, *Marca*, *Material*).
+  - `DATE`: Selector de fecha nativo (`DatePickerDialog`) formateado en `dd/MM/yyyy`.
+  - `STATUS`: Selector desplegable (`NINGUNO`, `GUARDADO`, `PRESTADO`).
+- **Cámara, Galería y Geolocalización:** Captura de fotos con cámara mediante `FileProvider` o selección desde galería (`CamImageSelector`) con carga asíncrona vía **Coil**, además de apertura directa de la tienda en Google Maps (`geo:0,0?q=...`) desde `LocationField`.
 
 ### 📄 Importación CSV y Exportación PDF
-- **Importación Masiva (`CsvImportUseCase`):** Lee archivos `.csv` (delimitados por `,` o `;`), valida columnas obligatorias (`nombre`, `cantidad`, `precio`, `tienda`), soporta estado opcional y parsea atributos dinámicos con formato `clave:valor|clave2:valor2`[cite: 27].
-- **Exportación a PDF (`PdfExportUseCase`):** Genera reportes tabulares listos para compartir o imprimir con **iText7**, incluyendo resumen de cantidades, precios, tienda, estado y atributos dinámicos de los productos filtrados[cite: 23, 27].
+- **Importación Masiva (`CsvImportUseCase`):** Lee archivos `.csv` (delimitados por `,` o `;`), valida columnas obligatorias (`nombre`, `cantidad`, `precio`, `tienda`), soporta estado opcional y parsea atributos dinámicos con formato `clave:valor|clave2:valor2`.
+- **Exportación a PDF (`PdfExportUseCase`):** Genera reportes tabulares listos para compartir o imprimir con **iText7**, incluyendo resumen de cantidades, precios, tienda, estado y atributos dinámicos de los productos filtrados.
 
 ---
 
@@ -191,7 +195,7 @@ com.example.finalproject
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/TU_USUARIO/TU_REPOSITORIO.git](https://github.com/TU_USUARIO/TU_REPOSITORIO.git)
+   git clone [https://github.com/RBD-20002/APP_Final_Project.git](https://github.com/RBD-20002/APP_Final_Project.git)
    ```
 2. **Configurar la URL del Backend (`NetworkModule.kt`):**
    Ajusta la constante `BASE_URL` en `data/di/NetworkModule.kt` según tu entorno de pruebas:
@@ -213,4 +217,4 @@ Proyecto desarrollado con fines académicos y de portafolio. Todos los derechos 
 
 ## 👤 Autor
 
-Desarrollado por **TU NOMBRE** — *Android Developer (Kotlin · Jetpack Compose · Clean Architecture)*
+Desarrollado por **Ricardo Bautista** — *Android Developer (Kotlin · Jetpack Compose · Clean Architecture)*
