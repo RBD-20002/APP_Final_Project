@@ -60,6 +60,9 @@
     <string name="status_saved">GUARDADO</string>
     <string name="status_borrowed">PRESTADO</string>
 
+    <!--                  ERRORS                  -->
+    <string name="error_session_not_started">Sesión no iniciada.</string>
+    <string name="error_read_file">Error al leer el archivo</string>
 
     <!-- ══════════════════════════════════════════ -->
     <!--                    LOGIN                   -->
@@ -79,6 +82,9 @@
     <string name="login_error_empty">Por favor, completa todos los campos</string>
     <string name="login_error_credentials">Correo o contraseña incorrectos</string>
 
+    <!--                  ERRORS                  -->
+    <string name="error_fill_all_fields">Por favor, completa todos los campos</string>
+    <string name="error_invalid_credentials_or_network">Credenciales incorrectas o error de red</string>
 
     <!-- ══════════════════════════════════════════ -->
     <!--                  REGISTER                  -->
@@ -101,6 +107,9 @@
     <string name="register_error_mismatch">Las contraseñas no coinciden</string>
     <string name="register_error_network">Error al registrar usuario</string>
 
+    <!--                  ERRORS                  -->
+    <string name="error_passwords_not_match">Las contraseñas no coinciden</string>
+    <string name="error_register_user">Error al registrar el usuario</string>
 
     <!-- ══════════════════════════════════════════ -->
     <!--                  CATEGORY                  -->
@@ -112,6 +121,9 @@
     <string name="category_error_load">Error al cargar categorías</string>
     <string name="category_error_create">Error al crear la categoría</string>
 
+    <!--                  ERRORS                  -->
+    <string name="error_load_categories">Error al cargar categorías</string>
+    <string name="error_create_category">Error al crear la categoría</string>
 
     <!-- ══════════════════════════════════════════ -->
     <!--                PRODUCT LIST                -->
@@ -129,6 +141,20 @@
     <string name="card_status_format">ESTADO: %1$s</string>
     <string name="card_attr_format">%1$s: %2$s</string>
 
+    <!--                  ERRORS                  -->
+    <string name="error_load_category_products">Error al cargar los productos de la categoría</string>
+    <string name="error_update_quantity">Error al actualizar la cantidad</string>
+    <string name="error_no_products_to_export">No hay productos para exportar</string>
+    <string name="error_export_pdf_format">Error al exportar PDF: %1$s</string>
+    <string name="error_pdf_open_stream">No se pudo abrir el flujo de escritura del archivo.</string>
+    <string name="error_csv_empty">El archivo CSV no contiene productos</string>
+    <string name="error_csv_partial_import_format">Se importaron %1$d de %2$d productos</string>
+    <string name="error_csv_open_file">No se pudo abrir el archivo seleccionado</string>
+    <string name="error_csv_missing_columns">Error en la fila %1$d: Faltan columnas. Se esperaban al menos 4</string>
+    <string name="error_csv_empty_name">Error en la fila %1$d: El nombre está vacío</string>
+    <string name="error_csv_invalid_amount">Error en la fila %1$d: La cantidad no es válida</string>
+    <string name="error_csv_invalid_price">Error en la fila %1$d: El precio no es válido</string>
+    <string name="error_csv_empty_market">Error en la fila %1$d: La tienda está vacía</string>
 
     <!-- ══════════════════════════════════════════ -->
     <!--               PRODUCT DETAIL               -->
@@ -140,6 +166,11 @@
     <string name="detail_error_delete">ERROR AL ELIMINAR PRODUCTO</string>
     <string name="detail_delete_confirm_desc">¿Seguro que deseas eliminar %1$s?</string>
 
+    <!--                  ERRORS                  -->
+    <string name="error_product_not_found">Producto no encontrado</string>
+    <string name="error_load_product">Error al cargar producto</string>
+    <string name="error_no_product_to_delete">No hay producto para eliminar</string>
+    <string name="error_delete_product">Error al eliminar producto</string>
 
     <!-- ══════════════════════════════════════════ -->
     <!--                PRODUCT FORM                -->
@@ -161,42 +192,15 @@
     <string name="form_attr_date_placeholder">SELECCIONA FECHA</string>
 
     <!--                   ERRORS                   -->
-    <string name="form_error_attr_limit">Solo puedes añadir un atributo de tipo %1$s</string>
-    <string name="form_error_missing_ids">Error: Faltan los datos de categoría o usuario.</string>
-    <string name="form_error_missing_fields">Completa nombre, cantidad, precio y mercado con valores válidos.</string>
-    <string name="form_error_update">Error al actualizar el producto</string>
-    <string name="form_error_create">Error al crear el producto</string>
-    <string name="form_error_load">Error al cargar el producto</string>
-    <string name="error_fill_all_fields">Por favor, completa todos los campos</string>
-    <string name="error_invalid_credentials_or_network">Credenciales incorrectas o error de red</string>
-    <string name="error_passwords_not_match">Las contraseñas no coinciden</string>
-    <string name="error_register_user">Error al registrar el usuario</string>
-    <string name="error_load_categories">Error al cargar categorías</string>
-    <string name="error_create_category">Error al crear la categoría</string>
-    <string name="error_load_product">Error al cargar producto</string>
-    <string name="error_no_product_to_delete">No hay producto para eliminar</string>
-    <string name="error_delete_product">Error al eliminar producto</string>
-    <string name="error_product_not_found">Producto no encontrado</string>
     <string name="error_duplicate_attribute_type">Solo puedes añadir un atributo de este tipo</string>
     <string name="error_missing_category_or_user">Error: Faltan los datos de categoría o usuario</string>
     <string name="error_invalid_product_fields">Completa nombre, cantidad, precio y mercado con valores válidos</string>
     <string name="error_update_product">Error al actualizar el producto</string>
     <string name="error_create_product">Error al crear el producto</string>
-    <string name="error_load_category_products">Error al cargar los productos de la categoría</string>
-    <string name="error_update_quantity">Error al actualizar la cantidad</string>
-    <string name="error_no_products_to_export">No hay productos para exportar</string>
-    <string name="error_export_pdf_format">Error al exportar PDF: %1$s</string>
-    <string name="error_session_not_started">Sesión no iniciada.</string>
-    <string name="error_csv_empty">El archivo CSV no contiene productos</string>
-    <string name="error_csv_partial_import_format">Se importaron %1$d de %2$d productos</string>
-    <string name="error_read_file">Error al leer el archivo</string>
-    <string name="error_csv_open_file">No se pudo abrir el archivo seleccionado</string>
-    <string name="error_csv_missing_columns">Error en la fila %1$d: Faltan columnas. Se esperaban al menos 4</string>
-    <string name="error_csv_empty_name">Error en la fila %1$d: El nombre está vacío</string>
-    <string name="error_csv_invalid_amount">Error en la fila %1$d: La cantidad no es válida</string>
-    <string name="error_csv_invalid_price">Error en la fila %1$d: El precio no es válido</string>
-    <string name="error_csv_empty_market">Error en la fila %1$d: La tienda está vacía</string>
-    <string name="error_pdf_open_stream">No se pudo abrir el flujo de escritura del archivo.</string>
+
+    <!-- ══════════════════════════════════════════ -->
+    <!--                GENERATE PDF                -->
+    <!-- ══════════════════════════════════════════ -->
     <string name="pdf_report_title">Reporte de productos</string>
     <string name="pdf_header_name">Nombre</string>
     <string name="pdf_header_quantity">Cant.</string>
