@@ -13,18 +13,18 @@ import retrofit2.http.Path
 
 interface ProductApiService {
 
-    @GET("products/user/{idUser}")
-    suspend fun getAllProductsByUser (@Path("idUser") idUser: String): Response<List<ProductResponseDTO>>
+    @GET("products")
+    suspend fun getAllProducts(): Response<List<ProductResponseDTO>>
 
-    @GET("products/category/{idCategory}/user/{idUser}")
-    suspend fun getProductsByCategoryAndUser (@Path("idCategory") idCategory: String, @Path("idUser") idUser: String): Response<List<ProductResponseDTO>>
+    @GET("products/category/{idCategory}")
+    suspend fun getProductsByCategory(@Path("idCategory") idCategory: String): Response<List<ProductResponseDTO>>
 
     @POST("products")
-    suspend fun createProduct (@Body request: ProductCreateDTO): Response<ProductResponseDTO>
+    suspend fun createProduct(@Body request: ProductCreateDTO): Response<ProductResponseDTO>
 
     @PUT("products")
-    suspend fun updateProduct (@Body request: ProductUpdateDTO): Response<ProductResponseDTO>
+    suspend fun updateProduct(@Body request: ProductUpdateDTO): Response<ProductResponseDTO>
 
     @DELETE("products/{id}")
-    suspend fun deleteProduct (@Path("id") idProduct: String): Response<Unit>
+    suspend fun deleteProduct(@Path("id") idProduct: String): Response<Unit>
 }

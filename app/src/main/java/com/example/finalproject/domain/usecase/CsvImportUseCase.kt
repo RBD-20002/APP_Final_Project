@@ -17,8 +17,7 @@ class CsvImportUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(
         uri: Uri,
-        idCategory: String,
-        idUser: String
+        idCategory: String
     ): Result<List<ProductCreateDTO>> = withContext(Dispatchers.IO) {
         try {
             val inputStream = context.contentResolver.openInputStream(uri)
@@ -99,7 +98,6 @@ class CsvImportUseCase @Inject constructor(
                             proStatus = status,
                             imageUrl = "",
                             idCategory = idCategory,
-                            idUser = idUser,
                             dynamicAttributes = dynamicMap
                         )
                     )

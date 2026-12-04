@@ -9,21 +9,18 @@ import com.example.finalproject.data.repository.safeApiCall
 import com.example.finalproject.data.repository.safeUnitApiCall
 
 class ProductRepositoryImpl(
-    private val productApiService: ProductApiService,
-    private val sessionDataStore: SessionDataStore
+    private val productApiService: ProductApiService
 ) : ProductRepository {
 
     override suspend fun getProductByUser(): Result<List<ProductResponseDTO>> {
-        val idUser = sessionDataStore.getUserId() ?: return Result.failure(Exception("Sesión no iniciada"))
         return safeApiCall("Error al obtener los productos") {
-            productApiService.getAllProductsByUser(idUser = idUser)
+            productApiService.getAllProducts()
         }
     }
 
     override suspend fun getProductByCategory(idCategory: String): Result<List<ProductResponseDTO>> {
-        val idUser = sessionDataStore.getUserId() ?: return Result.failure(Exception("Sesión no iniciada"))
         return safeApiCall("Error al obtener los productos") {
-            productApiService.getProductsByCategoryAndUser(idCategory = idCategory, idUser = idUser)
+            productApiService.getProductsByCategory(idCategory = idCategory)
         }
     }
 

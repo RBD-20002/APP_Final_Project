@@ -8,28 +8,24 @@ import com.example.finalproject.data.remote.dto.category.CategoryUpdateDTO
 import com.example.finalproject.data.repository.safeApiCall
 
 class CategoryRepositoryImpl(
-    private val categoryApiService: CategoryApiService,
-    private val sessionDataStore: SessionDataStore
+    private val categoryApiService: CategoryApiService
 ) : CategoryRepository {
 
     override suspend fun getCategories(): Result<List<CategoryResponseDTO>> {
-        val idUser = sessionDataStore.getUserId() ?: return Result.failure(Exception("Sesión no iniciada"))
         return safeApiCall("Error al obtener las categorías") {
-            categoryApiService.getCategoriesByUser(idUser)
+            categoryApiService.getCategories()
         }
     }
 
     override suspend fun createCategory(catName: String, catIconKey: String): Result<CategoryResponseDTO> {
-        val idUser = sessionDataStore.getUserId() ?: return Result.failure(Exception("Sesión no iniciada"))
-        val request = CategoryCreateDTO(catName = catName, catIconKey = catIconKey, idUser = idUser)
+        val request = CategoryCreateDTO(catName = catName, catIconKey = catIconKey)
         return safeApiCall("Error al crear la categoría") {
             categoryApiService.createCategory(request)
         }
     }
 
     override suspend fun updateCategory(idCategory: String, catName: String, catIconKey: String): Result<CategoryResponseDTO> {
-        val idUser = sessionDataStore.getUserId() ?: return Result.failure(Exception("Sesión no iniciada"))
-        val request = CategoryUpdateDTO(idCategory = idCategory, catName = catName, catIconKey = catIconKey, idUser = idUser)
+        val request = CategoryUpdateDTO(idCategory = idCategory, catName = catName, catIconKey = catIconKey)
         return safeApiCall("Error al actualizar la categoría") {
             categoryApiService.updateCategory(request)
         }

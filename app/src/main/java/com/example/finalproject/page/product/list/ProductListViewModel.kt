@@ -167,7 +167,6 @@ class ProductListViewModel @Inject constructor(
                 proStatus = product.proStatus?.ifBlank { "NINGUNO" } ?: "NINGUNO",
                 imageUrl = product.imageUrl ?: "",
                 idCategory = product.idCategory,
-                idUser = product.idUser,
                 dynamicAttributes = product.dynamicAttributes.mapValues { (_, value) ->
                     JsonPrimitive(value)
                 }
@@ -248,7 +247,7 @@ class ProductListViewModel @Inject constructor(
 
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
-            val parseResult = csvImportUseCase(uri, idCategory, idUser)
+            val parseResult = csvImportUseCase(uri, idCategory)
 
             parseResult.onSuccess { parsedProducts ->
                 if (parsedProducts.isEmpty()) {

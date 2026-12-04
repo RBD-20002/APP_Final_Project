@@ -240,7 +240,6 @@ class ProductFormViewModel @Inject constructor(
                     proStatus = finalStatus,
                     imageUrl = state.imageUrl ?: "",
                     idCategory = state.idCategory,
-                    idUser = state.idUser,
                     dynamicAttributes = dynamicMap
                 )
 
@@ -267,7 +266,6 @@ class ProductFormViewModel @Inject constructor(
                     proStatus = finalStatus,
                     imageUrl = state.imageUrl ?: "",
                     idCategory = state.idCategory,
-                    idUser = state.idUser,
                     dynamicAttributes = dynamicMap
                 )
 

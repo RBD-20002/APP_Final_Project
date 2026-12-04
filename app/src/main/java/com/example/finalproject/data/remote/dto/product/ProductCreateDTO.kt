@@ -4,14 +4,13 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 @Serializable
-data class ProductCreateDTO (
+data class ProductCreateDTO(
     val proName: String,
     val proAmount: Int,
     val proPrice: Double,
     val proMarketName: String,
     val proStatus: String,
-    val imageUrl: String ?= null,
+    val imageUrl: String? = null,
     val idCategory: String,
-    val idUser: String,
     val dynamicAttributes: Map<String, JsonElement> = emptyMap()
 )
