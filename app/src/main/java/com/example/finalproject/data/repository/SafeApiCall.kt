@@ -1,7 +1,18 @@
 package com.example.finalproject.data.repository
 
+import org.json.JSONObject
 import retrofit2.Response
 import java.io.IOException
+
+fun extractApiErrorMessage(rawBody: String?, defaultErrorMessage: String): String {
+    if (rawBody.isNullOrBlank()) return defaultErrorMessage
+    return try {
+        val json = JSONObject(rawBody)
+        json.optString("message").takeIf { it.isNotBlank() } ?: rawBody
+    } catch (e: Exception) {
+        rawBody
+    }
+}
 
 suspend inline fun <T> safeApiCall(
     defaultErrorMessage: String = "Error en la petición",
@@ -13,7 +24,8 @@ suspend inline fun <T> safeApiCall(
         if (response.isSuccessful && body != null) {
             Result.success(body)
         } else {
-            val errorMsg = response.errorBody()?.string()?.takeIf { it.isNotBlank() } ?: defaultErrorMessage
+            val rawError = response.errorBody()?.string()
+            val errorMsg = extractApiErrorMessage(rawError, defaultErrorMessage)
             Result.failure(Exception(errorMsg))
         }
     } catch (e: IOException) {
@@ -32,7 +44,8 @@ suspend inline fun safeUnitApiCall(
         if (response.isSuccessful) {
             Result.success(Unit)
         } else {
-            val errorMsg = response.errorBody()?.string()?.takeIf { it.isNotBlank() } ?: defaultErrorMessage
+            val rawError = response.errorBody()?.string()
+            val errorMsg = extractApiErrorMessage(rawError, defaultErrorMessage)
             Result.failure(Exception(errorMsg))
         }
     } catch (e: IOException) {
