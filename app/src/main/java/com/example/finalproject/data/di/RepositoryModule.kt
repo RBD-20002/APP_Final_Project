@@ -28,13 +28,13 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideCategoryRepository(categoryApiService: CategoryApiService, sessionDataStore: SessionDataStore): CategoryRepository {
-        return CategoryRepositoryImpl(categoryApiService = categoryApiService, sessionDataStore = sessionDataStore)
+    fun provideCategoryRepository(categoryApiService: CategoryApiService): CategoryRepository {
+        return CategoryRepositoryImpl(categoryApiService = categoryApiService)
     }
 
     @Provides
     @Singleton
-    fun provideProductRepository(productApiService: ProductApiService, sessionDataStore: SessionDataStore): ProductRepository {
-        return ProductRepositoryImpl(productApiService = productApiService, sessionDataStore = sessionDataStore)
+    fun provideProductRepository(productApiService: ProductApiService): ProductRepository {
+        return ProductRepositoryImpl(productApiService = productApiService)
     }
 }
