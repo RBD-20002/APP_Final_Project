@@ -10,16 +10,26 @@ class AuthInterceptor(
 ) : Interceptor {
 
     override fun intercept(chain: Interceptor.Chain): Response {
+        val originalRequest = chain.request()
         val token = sessionDataStore.getCachedToken() ?: runBlocking {
             sessionDataStore.getToken()
         }
 
-        val requestBuilder = chain.request().newBuilder()
-
+        val requestBuilder = originalRequest.newBuilder()
         if (!token.isNullOrBlank()) {
             requestBuilder.addHeader("Authorization", "Bearer $token")
         }
 
-        return chain.proceed(requestBuilder.build())
+        val response = chain.proceed(requestBuilder.build())
+        val path = originalRequest.url.encodedPath
+        val isAuthEndpoint = path.endsWith("/users/login") || path.endsWith("/users")
+
+        if (response.code == 401 && !isAuthEndpoint) {
+            runBlocking {
+                sessionDataStore.clearSession()
+            }
+        }
+
+        return response
     }
 }
